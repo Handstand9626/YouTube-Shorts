@@ -1,0 +1,17 @@
+{
+  "title": "A Blue Whale's Heart Can Beat Just 2 Times a Minute 🐋 #shorts",
+  "description": "A blue whale's heart weighs about 180 kilograms – roughly 400 pounds, about the size of a golf cart. In 2019, Stanford scientists measured a wild blue whale's heartbeat for the first time: on dives up to 16.5 minutes long it slowed to just 2 beats per minute, then sped up to around 37 beats per minute at the surface. The researchers think the heart is already working at its limit – which may be why no animal has ever grown bigger.\n\nSources: Goldbogen et al., PNAS (2019), Stanford News, Scripps Institution of Oceanography, Smithsonian Magazine, Royal Ontario Museum, NOAA Fisheries, Live Science\n\n#shorts #facts #crazyfacts #animals #bluewhale #ocean #didyouknow",
+  "tags": ["facts", "crazy facts", "animals", "animal facts", "blue whale", "whale heart", "heart rate", "ocean", "marine biology", "largest animal", "did you know", "shorts"],
+  "comment": "What's your resting heart rate? Bet it's way more than 2 💓👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "The biggest animal on Earth has a heart that can beat just two times a minute.", "anim": "title", "headline": "2 BEATS\nPER\nMINUTE", "emoji": ["🐋", "💓"]},
+    {"text": "Blue whales can grow up to about thirty meters long. That's longer than a basketball court.", "anim": "stat", "to": 30, "prefix": "~", "suffix": " m", "label": "BLUE WHALE LENGTH", "emoji": ["🐋", "📏"]},
+    {"text": "Their heart alone weighs about one hundred and eighty kilograms. Roughly the size of a golf cart.", "anim": "versus", "sides": [{"emoji": "🫀", "label": "WHALE HEART", "value": "~180 KG"}, {"emoji": "🚗", "label": "SIZE OF", "value": "A GOLF CART"}]},
+    {"text": "In twenty nineteen, Stanford scientists stuck a sensor to a wild blue whale with suction cups and recorded its heartbeat for the first time.", "anim": "zoom", "emoji": ["🐋", "🔬"], "orbit": "💓"},
+    {"text": "During dives of up to sixteen and a half minutes, its heart slowed to just two beats per minute.", "anim": "run", "emoji": ["🐋"], "trail": "🫧"},
+    {"text": "Back at the surface, gasping for air, it raced up to about thirty-seven beats per minute.", "anim": "count", "to": 37, "label": "BEATS PER MINUTE", "emoji": ["💓"], "under": "🌊"},
+    {"text": "The twist? Scientists think this heart is already working at its limit. That may be why no animal has ever grown bigger than a blue whale.", "anim": "shake", "emoji": ["🫀", "🐋"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ]
+}
