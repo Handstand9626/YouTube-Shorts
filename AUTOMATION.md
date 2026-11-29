@@ -9,7 +9,7 @@ and schedules it on YouTube via Metricool:
 | 13:00 or later | **19:00** today |
 
 ## 0. Duplicate check (always first)
-Call Metricool `getScheduledPosts` (brandId 7978983, timezone Europe/Berlin, today 00:00–23:59,
+Call Metricool `getScheduledPosts` (brandId 8030014, timezone Europe/Berlin, today 00:00–23:59,
 extendedRange true). If a YouTube post already exists for your slot (13:00 or 19:00 today),
 STOP and report "Slot already filled" – do not create a second video.
 

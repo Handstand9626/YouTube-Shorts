@@ -1,0 +1,17 @@
+{
+  "title": "Australia Is Wider Than the Moon 🌕 #shorts",
+  "description": "The Moon is only about 3,475 kilometers across, but mainland Australia stretches almost 4,000 kilometers from Steep Point in the west to Cape Byron in the east – roughly 500 kilometers wider. Don't celebrate too early though: the Moon is a ball, so its surface covers about 38 million square kilometers, around five times Australia's 7.7 million. And the Moon sits about 384,400 kilometers away – about 30 Earths lined up side by side.\n\nSources: NASA (Moon Fact Sheet, StarChild), Space.com, Geoscience Australia, Australian Bureau of Statistics, Encyclopaedia Britannica, Snopes, The Conversation\n\n#shorts #facts #crazyfacts #space #moon #australia #geography #didyouknow",
+  "tags": ["facts", "crazy facts", "space", "space facts", "moon", "australia", "geography", "moon size", "australia wider than the moon", "astronomy", "did you know", "shorts"],
+  "comment": "Did you already know this one, or did it just blow your mind? 🌕🦘👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "Australia is wider than the Moon. No joke.", "anim": "title", "headline": "AUSTRALIA\nIS WIDER THAN\nTHE MOON", "emoji": ["🦘", "🌕"]},
+    {"text": "According to NASA, the Moon is only about three thousand four hundred seventy-five kilometers across.", "anim": "stat", "to": 3475, "prefix": "~", "suffix": " km", "label": "MOON DIAMETER", "emoji": ["🌕", "📏"]},
+    {"text": "Now Australia. From Steep Point in the west to Cape Byron in the east, it's almost four thousand kilometers wide.", "anim": "run", "emoji": ["🦘"], "trail": "💨"},
+    {"text": "That makes Australia roughly five hundred kilometers wider than the whole Moon.", "anim": "versus", "sides": [{"emoji": "🦘", "label": "AUSTRALIA", "value": "~4,000 KM"}, {"emoji": "🌕", "label": "THE MOON", "value": "~3,475 KM"}]},
+    {"text": "But wait. Australia is flat on a map, and the Moon is a giant ball.", "anim": "zoom", "emoji": ["🌕", "🔭"], "orbit": "⭐"},
+    {"text": "So the Moon's surface covers about thirty-eight million square kilometers. That's around five Australias.", "anim": "count", "to": 5, "label": "AUSTRALIAS", "emoji": ["🦘"], "under": "🌑"},
+    {"text": "And the twist? The Moon looks tiny because it's about three hundred eighty-four thousand kilometers away. That's about thirty Earths lined up in a row.", "anim": "pop", "emoji": ["🌍", "🚀", "🌕"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ]
+}
