@@ -1,0 +1,61 @@
+<div id="stage"></div>
+<div id="labels" hidden></div>
+<header id="top">
+  <button id="cityBtn" class="ortsschild" type="button" aria-label="Stadtstatistik"><b id="cityName">Stadtleben</b><small id="popTxt"></small></button>
+  <div id="demand" class="mayor-only" title="Nachfrage: Wohnen, Gewerbe, Industrie, Landwirtschaft"><i data-z="1"><em>W</em></i><i data-z="2"><em>G</em></i><i data-z="3"><em>I</em></i><i data-z="4"><em>L</em></i></div>
+  <span class="spacer"></span>
+  <button class="pill" id="moneyPill" type="button" aria-label="Geld"><span id="moneyTxt">0 €</span><small id="netTxt"></small></button>
+  <i class="br"></i>
+  <button class="pill" id="happyPill" type="button" aria-label="Zufriedenheit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><span id="happyTxt">60 %</span></button>
+  <div class="pill" id="timePill"><span id="weatherIco">☀️</span><span id="timeTxt">Mo 08:00</span><small id="dayTxt">Tag 1</small></div>
+  <div id="speed" role="group" aria-label="Tempo">
+    <button type="button" data-s="0" aria-label="Pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button type="button" data-s="1" aria-label="Normal"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 4l12 8-12 8z"/></svg></button>
+    <button type="button" data-s="2" aria-label="Schnell"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 5l8 7-8 7zM12 5l8 7-8 7z"/></svg></button>
+    <button type="button" data-s="3" aria-label="Sehr schnell"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M1 6l6 6-6 6zM8 6l6 6-6 6zM15 6l6 6-6 6z"/></svg></button>
+  </div>
+  <button id="menuBtn" class="iconbtn" type="button" aria-label="Spielmenü"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header>
+<div id="ticker" class="mayor-only"></div>
+<aside id="tut" hidden>
+  <div class="tuthead"><small id="tutStep"></small><button id="tutClose" type="button" aria-label="Aufgaben ein- oder ausklappen">▾</button></div>
+  <b id="tutTitle"></b>
+  <p id="tutText"></p>
+  <small id="tutReward"></small>
+</aside>
+<div id="toasts" aria-live="polite"></div>
+<div id="miniWrap"><canvas id="mini" width="160" height="160" aria-label="Minikarte"></canvas><button id="miniToggle" type="button" aria-label="Minikarte ein/aus"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button></div>
+<div id="toolHint" hidden><div><b id="hintName"></b><small id="hintMsg"></small></div><button id="hintRot" type="button" aria-label="Drehen">↻</button><button id="hintX" type="button" aria-label="Werkzeug beenden">✕</button></div>
+<div id="costTip" hidden></div>
+<div id="hintToast" hidden></div>
+<nav id="bottom" class="mayor-only"><div id="drawer" hidden></div><div id="cats"></div></nav>
+<button id="modeBtn" class="fab" type="button"></button>
+<div id="lifeHud" class="life-only">
+  <div id="needs">
+    <div class="need" data-n="hunger" title="Sattheit"><span>🍽️</span><i></i></div>
+    <div class="need" data-n="energy" title="Energie"><span>⚡</span><i></i></div>
+    <div class="need" data-n="fun" title="Spaß"><span>😊</span><i></i></div>
+    <div class="need" data-n="hygiene" title="Hygiene"><span>🧼</span><i></i></div>
+  </div>
+  <div id="lchips"><span id="jobChip"></span><span id="homeChip"></span></div>
+</div>
+<div id="wayArrow" hidden><span id="wayIco">▲</span><b id="wayTxt"></b></div>
+<div id="ctxCard" hidden></div>
+<div id="lifeBtns" class="life-only">
+  <button id="vehBtn" class="round" type="button" hidden></button>
+  <button id="phoneBtn" class="round" type="button" aria-label="Handy"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Handy</span></button>
+  <button id="runBtn" class="round" type="button" aria-label="Rennen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M10 9l4-2 2 4 3 1M13 11l-3 4-4-1M12 13l2 4-1 4"/></svg><span>Rennen</span></button>
+  <button id="jumpBtn" class="round" type="button" aria-label="Springen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></svg><span>Hüpfen</span></button>
+  <button id="actBtn" class="idle" type="button" aria-label="Aktion"></button>
+</div>
+<div id="joy" hidden><div id="joyKnob"></div></div>
+<div id="joyHint" class="life-only">Hier ziehen<br>zum Laufen</div>
+<div id="bubble" hidden></div>
+<section id="sheet" hidden><header><h2 id="sheetTitle"></h2><button id="sheetClose" type="button" aria-label="Schließen">✕</button></header><div id="sheetBody"></div></section>
+<div id="phone" hidden><div class="phone-frame"><div class="pstatus"><span id="phTime"></span><span>📶 🔋</span><button id="phoneClose" type="button" aria-label="Handy schließen">✕</button></div><div id="phoneBody"></div><button id="phoneHome" type="button" aria-label="Startbildschirm"></button></div></div>
+<div id="creator" hidden><div id="creatorBody"></div></div>
+<div id="warp" hidden><div class="wbox"><b id="warpLbl"></b><span id="warpTime"></span><button id="warpStop" class="btn" type="button">Abbrechen</button></div></div>
+<div id="menu" hidden><div id="menuBox"></div></div>
+<div id="modal" hidden><div class="mbox" id="modalBody"></div></div>
+<div id="loading"><div class="lbox"><div class="spin"></div><b id="loadTxt">Stadtleben lädt…</b></div></div>
+<div id="nogl" hidden><div class="mbox"><h2>3D nicht verfügbar</h2><p>Dein Browser kann leider kein WebGL. Probiere einen aktuellen Chrome, Edge, Firefox oder Safari.</p></div></div>
