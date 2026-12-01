@@ -1,0 +1,17 @@
+{
+  "title": "Koalas Have Fingerprints Just Like Yours 🐨 #shorts",
+  "description": "Koala fingerprints are so similar to human ones that even under an electron microscope they are hard to tell apart – a discovery made by Maciej Henneberg's team at the University of Adelaide in the 1990s. Koalas and primates split apart at least 70 million years ago, and the koala's close relatives like kangaroos and wombats have no fingerprints, so the prints evolved twice, independently. Koalas also sleep about 18 to 22 hours a day.\n\nSources: PBS NOVA, Live Science, University of Adelaide (Henneberg et al., \"Fingerprint Homoplasy: Koalas and Humans\", 1997), Snopes, National Geographic, Tourism Australia, McGill Office for Science and Society\n\n#shorts #facts #crazyfacts #animals #koala #science #didyouknow",
+  "tags": ["facts", "crazy facts", "animals", "animal facts", "koala", "koalas", "fingerprints", "evolution", "convergent evolution", "australia", "science", "did you know", "shorts"],
+  "comment": "Did you know koalas had fingerprints? 🐨👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "Koalas have fingerprints. And they look almost exactly like yours.", "anim": "title", "headline": "KOALAS HAVE\nYOUR\nFINGERPRINTS", "emoji": ["🐨", "🔍"]},
+    {"text": "In the nineteen-nineties, scientist Maciej Henneberg from the University of Adelaide took a close look at koala fingers.", "anim": "timeline", "points": [{"year": "1990s", "label": "CLOSE LOOK", "emoji": "🔍"}, {"year": "1997", "label": "STUDY OUT", "emoji": "📄"}]},
+    {"text": "Even under an electron microscope, the loops and swirls were almost impossible to tell apart from human prints.", "anim": "zoom", "emoji": ["🔬", "🐨"], "orbit": "🌀"},
+    {"text": "That's crazy, because koalas and humans split apart on the tree of life at least seventy million years ago.", "anim": "stat", "to": 70, "suffix": "M", "label": "YEARS APART", "emoji": ["🌳", "⏳"]},
+    {"text": "And their own close relatives, like kangaroos and wombats, have no fingerprints at all.", "anim": "versus", "sides": [{"emoji": "🦘", "label": "KANGAROO", "value": "NO PRINTS"}, {"emoji": "🐨", "label": "KOALA", "value": "PRINTS!"}]},
+    {"text": "So fingerprints evolved twice, completely separately. Probably to grip branches and handle leaves.", "anim": "pop", "emoji": ["🌿", "🐨", "✋"]},
+    {"text": "Could a koala fool a crime scene? Henneberg said it's extremely unlikely, but police should know it's possible!", "anim": "shake", "emoji": ["🚨", "🐨"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ]
+}
