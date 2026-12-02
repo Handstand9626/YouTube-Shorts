@@ -1,0 +1,18 @@
+{
+  "title": "You Were Born With About 300 Bones 🦴 #shorts",
+  "description": "Newborn babies have roughly 270 to 300 bones, but adults usually have 206. The bones aren't lost – many start as cartilage and fuse together as we grow, like the soft spots in a baby's skull, which usually close by about 18 months. Today more than half of your bones, 106 of 206, are in your hands and feet, and the smallest, the stapes in your ear, is only about 3 millimeters long.\n\nSources: Cleveland Clinic, Britannica, Case Western Reserve University, Popular Science, Live Science, Children's Hospital Colorado, American Family Physician, Mental Floss\n\n#shorts #facts #crazyfacts #humanbody #science #bones #didyouknow",
+  "tags": ["facts", "crazy facts", "human body", "human body facts", "bones", "skeleton", "baby bones", "206 bones", "anatomy", "stapes", "femur", "science", "did you know", "shorts"],
+  "comment": "Did you know babies have more bones than you? 🦴👶👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "When you were born, you had way more bones than you have right now.", "anim": "title", "headline": "BABIES HAVE\nMORE BONES\nTHAN YOU", "emoji": ["👶", "🦴"]},
+    {"text": "A newborn baby has around three hundred bones. Some doctors count two hundred seventy, some three hundred.", "anim": "count", "to": 300, "label": "BONES AT BIRTH", "emoji": ["🦴"], "under": "👶"},
+    {"text": "But a grown-up skeleton usually has just two hundred and six.", "anim": "versus", "sides": [{"emoji": "👶", "label": "BABY", "value": "~300"}, {"emoji": "🧑", "label": "ADULT", "value": "206"}]},
+    {"text": "So where did the rest go? Nothing falls out. Many baby bones start as soft cartilage, and as you grow, they fuse together.", "anim": "shake", "emoji": ["🦴", "🦴"]},
+    {"text": "Your skull is the best example. A baby's soft spots usually close by about eighteen months, and the seams keep fusing until your twenties.", "anim": "timeline", "points": [{"year": "BIRTH", "label": "SOFT SPOTS", "emoji": "👶"}, {"year": "~18 MO", "label": "CLOSED", "emoji": "🧒"}, {"year": "20s", "label": "SEAMS FUSE", "emoji": "🧑"}]},
+    {"text": "And here's a weird one. More than half of your bones, one hundred and six, are in your hands and feet.", "anim": "stat", "to": 106, "label": "IN HANDS AND FEET", "emoji": ["✋", "🦶"]},
+    {"text": "The smallest one is in your ear. The stapes is only about three millimeters long, about the size of a grain of rice.", "anim": "zoom", "emoji": ["👂", "🦴"], "orbit": "🍚"},
+    {"text": "So next time you see a baby, remember. That tiny human has more bones than you do.", "anim": "pop", "emoji": ["👶", "🦴", "🤯"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ]
+}
