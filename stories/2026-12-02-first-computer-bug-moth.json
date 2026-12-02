@@ -1,0 +1,18 @@
+{
+  "title": "The First Computer Bug Was a Real Moth 🦋 #shorts",
+  "description": "On September 9, 1947, engineers at Harvard found the reason their Mark II computer was failing: a moth stuck in Relay #70, Panel F. They taped it into the logbook with the note \"First actual case of bug being found\" – and that logbook, moth included, is now kept by the Smithsonian. The twist: engineers already called glitches \"bugs\" long before, Thomas Edison wrote about them in 1878. Grace Hopper later made the moth story famous.\n\nSources: Smithsonian National Museum of American History, Computer History Museum, National Geographic Education, Computerworld, IEEE Spectrum, Atlas Obscura\n\n#shorts #facts #crazyfacts #history #computers #technology #didyouknow",
+  "tags": ["facts", "crazy facts", "history", "history facts", "computer bug", "first computer bug", "moth", "harvard mark ii", "grace hopper", "thomas edison", "smithsonian", "technology", "did you know", "shorts"],
+  "comment": "What's the weirdest bug your computer ever had? 🦋💻👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "The first computer bug was a real bug. An actual moth!", "anim": "title", "headline": "THE FIRST\nCOMPUTER BUG\nWAS REAL", "emoji": ["🦋", "💻"]},
+    {"text": "September ninth, nineteen forty-seven. Engineers at Harvard are testing a giant computer called the Mark Two.", "anim": "timeline", "points": [{"year": "1947", "label": "HARVARD", "emoji": "🏫"}, {"year": "SEP 9", "label": "MARK II TEST", "emoji": "💻"}]},
+    {"text": "Suddenly, the machine keeps making mistakes. Nobody knows why.", "anim": "shake", "emoji": ["💻", "❌"]},
+    {"text": "They search inside, and in relay number seventy, panel F, they find it. A moth, stuck between the contacts.", "anim": "stat", "to": 70, "prefix": "#", "label": "RELAY, PANEL F", "emoji": ["🔍", "🦋"]},
+    {"text": "So they tape the moth into the logbook and write: First actual case of bug being found.", "anim": "pop", "emoji": ["📒", "🦋", "✏️"]},
+    {"text": "And that page still exists. The logbook, moth and all, is kept by the Smithsonian museum.", "anim": "zoom", "emoji": ["🏛️", "📒"], "orbit": "🦋"},
+    {"text": "But here's the twist. Engineers already called glitches bugs long before. Thomas Edison wrote about bugs in eighteen seventy-eight!", "anim": "versus", "sides": [{"emoji": "💡", "label": "EDISON", "value": "1878"}, {"emoji": "🦋", "label": "THE MOTH", "value": "1947"}]},
+    {"text": "The moth just made it literal. And computer pioneer Grace Hopper made the story famous.", "anim": "run", "emoji": ["🦋"], "trail": "✨"},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ]
+}
