@@ -1,0 +1,122 @@
+{
+  "title": "Canada Has More Lakes Than the Rest of the World 🍁 #shorts",
+  "description": "Counting every lake bigger than 10 hectares, a McGill University study found about 1.4 million lakes on Earth, and around 880,000 of them, roughly 62 percent, are in Canada. That means Canada has more of these lakes than all other countries combined. 563 Canadian lakes are larger than 100 square kilometres, and Great Bear Lake, the biggest lake fully inside Canada, is larger than Belgium. The reason: Ice Age glaciers up to 3 km thick scraped thousands of hollows into the hard rock of the Canadian Shield, and meltwater filled them.\n\nSources: McGill University (HydroLAKES, Nature Communications 2016), Canadian Space Agency, Government of Canada, The Canadian Encyclopedia, Britannica, WorldAtlas\n\n#shorts #facts #crazyfacts #geography #canada #lakes #didyouknow",
+  "tags": [
+    "facts",
+    "crazy facts",
+    "geography",
+    "geography facts",
+    "canada",
+    "lakes",
+    "canada lakes",
+    "most lakes in the world",
+    "hydrolakes",
+    "great bear lake",
+    "canadian shield",
+    "ice age",
+    "did you know",
+    "shorts"
+  ],
+  "comment": "Which country do you think comes second for lakes? 🌊🍁👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {
+      "text": "One country has more lakes than every other country on Earth put together.",
+      "anim": "title",
+      "headline": "ONE COUNTRY\nOWNS MOST\nLAKES",
+      "emoji": [
+        "🍁",
+        "🌊"
+      ]
+    },
+    {
+      "text": "That country is Canada. Scientists at McGill University mapped every lake on Earth bigger than about fourteen soccer fields.",
+      "anim": "pop",
+      "emoji": [
+        "🍁",
+        "🗺",
+        "⚽"
+      ]
+    },
+    {
+      "text": "They found about one point four million of them worldwide.",
+      "anim": "stat",
+      "to": 1.4,
+      "decimals": 1,
+      "suffix": " million",
+      "label": "LAKES ON EARTH",
+      "emoji": [
+        "🌍",
+        "💧"
+      ]
+    },
+    {
+      "text": "And around eight hundred eighty thousand of those are in Canada alone.",
+      "anim": "count",
+      "to": 880000,
+      "label": "LAKES IN CANADA",
+      "emoji": [
+        "🌊"
+      ],
+      "under": "🌲"
+    },
+    {
+      "text": "That's about sixty two percent. Canada by itself beats the rest of the world combined.",
+      "anim": "versus",
+      "sides": [
+        {
+          "emoji": "🍁",
+          "label": "CANADA",
+          "value": "~62%"
+        },
+        {
+          "emoji": "🌍",
+          "label": "EVERYONE ELSE",
+          "value": "~38%"
+        }
+      ]
+    },
+    {
+      "text": "Some are huge. Great Bear Lake alone is bigger than the whole country of Belgium.",
+      "anim": "zoom",
+      "emoji": [
+        "🐻",
+        "🌊"
+      ],
+      "orbit": "🛶"
+    },
+    {
+      "text": "So why so many? Ice Age glaciers up to three kilometers thick scraped holes into Canada's hard rock.",
+      "anim": "shake",
+      "emoji": [
+        "🧊",
+        "🪨"
+      ]
+    },
+    {
+      "text": "When the ice melted, around eleven thousand years ago, water filled those holes.",
+      "anim": "timeline",
+      "points": [
+        {
+          "year": "ICE AGE",
+          "label": "3 KM OF ICE",
+          "emoji": "🧊"
+        },
+        {
+          "year": "~11,000 YA",
+          "label": "ICE MELTS",
+          "emoji": "💧"
+        },
+        {
+          "year": "TODAY",
+          "label": "880,000 LAKES",
+          "emoji": "🌊"
+        }
+      ]
+    },
+    {
+      "text": "Subscribe for a new crazy fact every day!",
+      "anim": "subscribe"
+    }
+  ]
+}
