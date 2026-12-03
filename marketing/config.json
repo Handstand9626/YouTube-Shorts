@@ -1,0 +1,17 @@
+{
+  "brand": "astryveil",
+  "metricool_brand_id": 8030014,
+  "timezone": "Europe/Berlin",
+  "niche": "English 'crazy facts' Shorts: history, animals, space, human body, science, geography, food, inventions, records",
+  "channels": ["youtube", "tiktok"],
+  "videos_per_day": 2,
+  "slots": ["13:00", "19:00"],
+  "approval": "draft",
+  "voice": "piper",
+  "trend_tags": ["facts", "didyouknow", "funfacts", "science", "history", "animals", "space"],
+  "competitors": [],
+  "auto_reply": false,
+  "max_replies_per_run": 10,
+  "auto_moderate": false,
+  "playlists": {}
+}
