@@ -6,7 +6,7 @@
   "channels": ["youtube", "tiktok"],
   "videos_per_day": 2,
   "slots": ["13:00", "19:00"],
-  "approval": "draft",
+  "approval": "auto",
   "voice": "piper",
   "trend_tags": ["facts", "didyouknow", "funfacts", "science", "history", "animals", "space"],
   "competitors": [],
