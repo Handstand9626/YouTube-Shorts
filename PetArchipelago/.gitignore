@@ -1,0 +1,13 @@
+# Roblox-Build-Artefakte
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Werkzeuge
+sourcemap.json
+roblox.yml
+
+# OS
+.DS_Store
+Thumbs.db
