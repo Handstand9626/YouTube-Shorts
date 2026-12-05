@@ -22,6 +22,12 @@ YouTube + TikTok, and nothing goes live until the owner approves it (when `appro
 
 ## How to run (orchestrator = you, the main Claude session)
 
+**Lean mode (default, `"mode": "lean"` in config):** do NOT start subagents. You play all 36 roles
+yourself, in the order below, following each agent file in `.claude/agents/` briefly. Keep it cheap:
+one trend_scout.py call (max 3 tags, `--per-tag 25`), few WebSearch calls, skip Competitor Watch when
+`competitors` is empty, skip Community when Windsor is not connected, Monday-only roles only on Mondays.
+Only with `"mode": "team"` start the agents as subagents as described next.
+
 Start each agent with the Agent tool (`subagent_type` = the agent's name). Agents in the same
 step are independent: start them in ONE message so they run in parallel. Give each agent today's
 date and the paths it needs. Agents marked *(inline)* are tiny: do them yourself instead of
