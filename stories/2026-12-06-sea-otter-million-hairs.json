@@ -1,0 +1,108 @@
+{
+  "title": "Sea Otters Have a Million Hairs Per Square Inch 🦦 #shorts",
+  "description": "Sea otters have the densest fur of any animal: up to about one million hairs per square inch, roughly ten times more than on an entire human head. Unlike seals and whales, they have no blubber, so their fur traps a layer of air that keeps their skin dry and warm. To fuel their body heat they eat about a quarter of their body weight every day, and when they sleep they often wrap themselves in kelp or hold paws so they don't drift apart.\n\nSources: Guinness World Records, U.S. National Park Service, Alaska Department of Fish and Game, Seattle Aquarium, NOAA Ocean Today, Georgia Aquarium, IFAW, U.S. Department of the Interior\n\n#shorts #facts #crazyfacts #animals #seaotter #ocean #didyouknow",
+  "tags": [
+    "facts",
+    "crazy facts",
+    "animals",
+    "animal facts",
+    "sea otter",
+    "otters",
+    "densest fur",
+    "ocean",
+    "marine animals",
+    "cute animals",
+    "did you know",
+    "shorts"
+  ],
+  "comment": "Would you rather have otter fur or never feel cold again? 🦦❄️👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {
+      "text": "Sea otters have up to a million hairs on every square inch of their body.",
+      "anim": "title",
+      "headline": "A MILLION\nHAIRS PER\nINCH",
+      "emoji": [
+        "🦦",
+        "😱"
+      ]
+    },
+    {
+      "text": "That's the densest fur of any animal on Earth.",
+      "anim": "zoom",
+      "emoji": [
+        "🦦",
+        "🏆"
+      ],
+      "orbit": "✨"
+    },
+    {
+      "text": "Up to one million hairs, on a patch about the size of a postage stamp.",
+      "anim": "stat",
+      "to": 1000000,
+      "label": "HAIRS PER SQUARE INCH",
+      "emoji": [
+        "🦦",
+        "🔍"
+      ]
+    },
+    {
+      "text": "Your whole head has only about a hundred thousand. So one tiny patch of otter beats your entire head, about ten times over.",
+      "anim": "versus",
+      "sides": [
+        {
+          "emoji": "🧑",
+          "label": "YOUR HEAD",
+          "value": "100K"
+        },
+        {
+          "emoji": "🦦",
+          "label": "1 INCH",
+          "value": "1M"
+        }
+      ]
+    },
+    {
+      "text": "Why so much? Seals and whales have thick blubber. Sea otters have none.",
+      "anim": "pop",
+      "emoji": [
+        "🦭",
+        "🐋",
+        "🦦"
+      ]
+    },
+    {
+      "text": "Their fur traps a layer of air, so the icy water never touches their skin.",
+      "anim": "rain",
+      "emoji": [
+        "🦦",
+        "❄️"
+      ],
+      "drop": "🫧"
+    },
+    {
+      "text": "Staying warm burns so much energy, they eat about a quarter of their body weight every single day.",
+      "anim": "stat",
+      "to": 25,
+      "suffix": "%",
+      "label": "BODY WEIGHT DAILY",
+      "emoji": [
+        "🦀",
+        "🐚"
+      ]
+    },
+    {
+      "text": "And when they nap, they wrap up in kelp, or even hold paws, so they don't drift away.",
+      "anim": "shake",
+      "emoji": [
+        "🦦",
+        "🦦"
+      ]
+    },
+    {
+      "text": "Subscribe for a new crazy fact every day!",
+      "anim": "subscribe"
+    }
+  ],
+  "cover_ms": 2000
+}
