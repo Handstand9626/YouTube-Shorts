@@ -1,0 +1,31 @@
+{
+  "name": "project-universe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PROJECT UNIVERSE – Nexus (AI assistant), Evolve (real-life RPG), Genesis (living world), Origin (civilization).",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @universe/api dev",
+    "start": "pnpm --filter @universe/api start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "check": "pnpm typecheck && pnpm test",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @universe/database db:generate",
+    "db:migrate": "pnpm --filter @universe/database db:migrate",
+    "db:deploy": "pnpm --filter @universe/database db:deploy",
+    "mocks:generate": "pnpm --filter @universe/api mocks:generate"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

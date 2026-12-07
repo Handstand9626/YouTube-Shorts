@@ -1,0 +1,141 @@
+// PROJECT UNIVERSE – persistence schema (PostgreSQL).
+// Documents that are always loaded as a whole (player, world snapshot) are stored as JSONB and
+// validated with the Zod schemas from @universe/shared on every load. Everything that needs
+// uniqueness guarantees (quest completions, activities, world grants) is relational.
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// Player document (PlayerState JSON) with optimistic-concurrency version.
+model Player {
+  id        String   @id
+  data      Json
+  version   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Quest {
+  id          String            @id
+  playerId    String
+  title       String
+  description String
+  recurrence  String
+  origin      String
+  category    String
+  difficulty  String
+  reward      Json
+  status      String
+  expiresAt   DateTime?
+  createdAt   DateTime
+  updatedAt   DateTime
+  completions QuestCompletion[]
+
+  @@index([playerId, status])
+}
+
+/// One row per quest per period. The unique constraints make duplicate rewards impossible.
+model QuestCompletion {
+  id             String   @id
+  questId        String
+  playerId       String
+  periodKey      String
+  idempotencyKey String?  @unique
+  reward         Json
+  completedAt    DateTime
+  quest          Quest    @relation(fields: [questId], references: [id], onDelete: Cascade)
+
+  @@unique([questId, periodKey])
+  @@index([playerId, completedAt])
+}
+
+model ActivityEntry {
+  id             String   @id
+  playerId       String
+  type           String
+  minutes        Int?
+  count          Int?
+  note           String?
+  reward         Json
+  idempotencyKey String?  @unique
+  dayKey         String
+  createdAt      DateTime
+
+  @@index([playerId, dayKey])
+  @@index([playerId, createdAt])
+}
+
+model RewardRule {
+  activityType String  @id
+  label        String
+  unit         String
+  unitSize     Int
+  reward       Json
+  dailyUnitCap Int?
+  enabled      Boolean
+}
+
+/// Rolling world snapshots (WorldState JSON + sha256 checksum). Newest valid one is loaded.
+model WorldSnapshot {
+  id            Int      @id @default(autoincrement())
+  worldId       String
+  tick          Int
+  schemaVersion Int
+  checksum      String
+  data          Json
+  savedAt       DateTime @default(now())
+
+  @@index([worldId, id])
+}
+
+/// Outbox of resources sent from EVOLVE to GENESIS. Applied exactly once via WorldState.lastGrantSeq.
+model WorldGrant {
+  seq       Int      @id @default(autoincrement())
+  worldId   String
+  source    String
+  sourceId  String
+  resources Json
+  createdAt DateTime @default(now())
+
+  @@index([worldId, seq])
+}
+
+model NexusMessage {
+  id        String   @id
+  playerId  String
+  role      String
+  content   String
+  intent    String?
+  provider  String?
+  actions   Json
+  createdAt DateTime
+
+  @@index([playerId, createdAt])
+}
+
+model NexusMemory {
+  id         String   @id
+  playerId   String
+  kind       String
+  content    String
+  source     String
+  importance Float
+  createdAt  DateTime
+
+  @@index([playerId, createdAt])
+}
+
+/// Generic key/value settings (Nexus personality, permissions, ...).
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@universe/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "mocks:generate": "tsx src/scripts/generate-mocks.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/websocket": "^11.3.8",
+    "@universe/ai": "workspace:*",
+    "@universe/config": "workspace:*",
+    "@universe/database": "workspace:*",
+    "@universe/shared": "workspace:*",
+    "@universe/simulation": "workspace:*",
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2",
+    "ws": "^8.23.1"
+  }
+}
