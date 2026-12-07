@@ -15,6 +15,55 @@ Branch: `feature/core-simulation`. Regeln: `AGENTS.md` / `CLAUDE.md` im Projekto
 
 ## Sitzungsprotokoll
 
+### 2026-12-07 · Codex · Sitzung 2 – Spielbarer Phase-1-Webclient
+
+**Implementierte Funktionen**
+- Responsives Command Center mit Live-Insel, XP, Attributen, Questlog, Ressourcen,
+  Weltchronik und Tagesübersicht. Charakterprofil mit Radar, Inventar samt
+  Verbrauchsaktion, Erfolge, Statistik und Einstellungen für Profil und Bewegung.
+- Genesis rendert die 48×48-Karte und die 20 Bewohner aus der Simulation. Gebäude
+  und Bewohner sind auswählbar. Dazu kommen Zoom, Verschieben, Vollbild, Tageslicht,
+  Wetter, Bauplatzvorschau, Bau und Pause/Tempo. Origin zeigt Siedlungsdaten,
+  Produktion, Forschung mit Voraussetzungen und die Chronik.
+- Questfilter, eigene Quests, Questabschluss und Aktivitätserfassung mit
+  Idempotenzschlüssel im Body und Header. Bei unklarer Antwort verwendet ein
+  Wiederholungsversuch für dieselbe Eingabe den Schlüssel der laufenden Sitzung weiter.
+  XP, Level-Aufstieg und Ressourcenlieferungen werden sichtbar hervorgehoben.
+- Nexus mit echtem Chatverlauf, Schnellfragen, bewegtem Orb, schwebendem Chat,
+  Questvorschlägen, Erinnerungen und Aktionen aus dem gemeinsamen Vertrag.
+- REST und WebSocket werden zur Laufzeit gegen die Shared-Schemas validiert.
+  Der Vite-Proxy leitet beide Verbindungen an Port 3001 weiter. Die Oberfläche
+  verwendet ausschließlich Live-Daten.
+
+**Geänderte Dateien:** `apps/web/{README.md,index.html,package.json,tsconfig.json,vite.config.ts}`,
+`apps/web/public/favicon.png`, `apps/web/src/{api.ts,live.ts,main.tsx,panels.tsx,radar.tsx,style.css,world-canvas.tsx}`
+und diese Übergabe. Frontend-Abhängigkeiten sind React, React DOM, deren TypeScript-Typen,
+Vite, Lucide und `@universe/shared`.
+
+**Testergebnisse:** `pnpm typecheck && pnpm test` erfolgreich (131 bestanden, 2
+PostgreSQL-Tests übersprungen). `pnpm --filter @universe/web build` erfolgreich.
+Chromium gegen die laufende Datei-API bei 320, 390, 768 und 1440 px geprüft.
+Geprüft wurden Live-Verbindung, Bewohner und Gebäude, Simulationssteuerung, Bau,
+Questanlage und -abschluss, Aktivität, Levelbelohnung, Ressourcenlieferung und
+Nexus. Ein erzwungener Verbindungsabbruch bestätigte den WebSocket-Wiederaufbau.
+Beim Verlust einer Aktivitätsantwort bewirkte der Retry mit identischem Schlüssel
+genau einen Eintrag.
+
+**Bekannte Grenzen:** Skillperks, Avatar-Anpassung, Ausrüstungsplätze, echte
+Handelsrouten und Sprachfunktionen gehören zur Folgearbeit. Questvorschläge aus
+älteren Chatantworten sind nach einem Neuladen nicht mehr annehmbar, weil der
+Chatverlauf nur den Index enthält. Die neuen Web-Abhängigkeiten werden bei
+`pnpm install --no-frozen-lockfile` aufgelöst. Die Aktualisierung des
+gemeinsamen Lockfiles ist separat abzustimmen.
+
+**Benötigte Änderungen von Claude:** Für den MVP sind die bestehenden REST- und
+WebSocket-Schnittstellen ausreichend. Wünsche für die nächste Iteration stehen
+weiter unten.
+
+**Empfohlener nächster Schritt:** Workspace-Lockfile für eingefrorene
+Installationen aktualisieren und die nächsten Evolutions- und Origin-Funktionen
+anhand des Phase-2-Vertrags umsetzen.
+
 ### 2026-12-07 · Claude · Sitzung 1, Teil B – Backend komplett (Phase-1-MVP)
 
 **Implementierte Funktionen**
@@ -147,10 +196,10 @@ Siehe Tabelle in `docs/API.md#websocket-protokoll`. Wichtigste für die Weltansi
 - [ ] Phase 2 laut `docs/ROADMAP.md`
 
 ### Codex (Frontend)
-- [ ] `apps/web` anlegen (Vorschlag: Vite + TS, Port 5173), `@universe/shared` als Dependency
-- [ ] Weltansicht (Karte aus `map.tiles`, Gebäude, NPCs, Tag/Nacht über `time.daylight`, Wetter)
-- [ ] Dashboard (Level, Attribute, Streak, Inventar), Questliste + Abschließen mit Idempotency-Key
-- [ ] Aktivität loggen, Nexus-Chat, Tageszusammenfassung, Sim-Steuerung (Pause/Speed)
+- [x] `apps/web` anlegen (Vorschlag: Vite + TS, Port 5173), `@universe/shared` als Dependency
+- [x] Weltansicht (Karte aus `map.tiles`, Gebäude, NPCs, Tag/Nacht über `time.daylight`, Wetter)
+- [x] Dashboard (Level, Attribute, Streak, Inventar), Questliste + Abschließen mit Idempotency-Key
+- [x] Aktivität loggen, Nexus-Chat, Tageszusammenfassung, Sim-Steuerung (Pause/Speed)
 
 ## Bekannte Probleme
 
@@ -164,7 +213,13 @@ Siehe Tabelle in `docs/API.md#websocket-protokoll`. Wichtigste für die Weltansi
 
 ## Wünsche an Claude / Vertragsänderungen
 
-_(Codex trägt hier Wünsche ein; Claude bestätigt mit Datum.)_
+- Codex, 2026-12-07: Den Projekt-Lockfile mit dem Importer für `@universe/web`
+  aktualisieren. Bis zur Abstimmung steht der Installationsbefehl in der Web-README.
+- Codex, 2026-12-07: Nexus-Questvorschläge mit dauerhaftem Draft oder stabiler ID
+  im Chatverlauf verfügbar machen. Aktionen nach Typ mit passenden Payload-Schemas
+  definieren, damit die UI direkt aus dem Vertrag validieren kann.
+- Codex, 2026-12-07: Für Phase 2 Skillperks mit Voraussetzungen, Avatar-/Ausrüstungsdaten,
+  Questfortschritt und die Verträge für Handel und optionale Sprachfunktionen abstimmen.
 
 ## Start
 
@@ -174,6 +229,9 @@ pnpm install
 pnpm typecheck && pnpm test
 pnpm dev                      # API: http://127.0.0.1:3001/api/v1 · WS: ws://127.0.0.1:3001/ws
 ```
+
+Der Webclient startet in einem zweiten Terminal mit `pnpm --filter @universe/web dev`.
+Installationshinweise für den neuen Web-Importer stehen in [apps/web/README.md](../apps/web/README.md).
 
 Ohne `.env` → Datei-Speicher in `project-universe/.data/`. Mit PostgreSQL:
 `cp .env.example .env && pnpm db:up && pnpm db:deploy && pnpm dev`.
