@@ -15,6 +15,38 @@ Branch: `feature/core-simulation`. Regeln: `AGENTS.md` / `CLAUDE.md` im Projekto
 
 ## Sitzungsprotokoll
 
+### 2026-12-07 · Claude · Sitzung 2 – Review des Integrationsbranches
+
+Branch `review/phase1-fixes` (basiert auf `feature/core-simulation` @ `f71ccb7`).
+Vollständiger Bericht und priorisierte Phase-2-Roadmap: [REVIEW-2026-12-07.md](REVIEW-2026-12-07.md).
+
+**Implementierte Funktionen / Korrekturen**
+- Lockfile enthält jetzt `apps/web` (`pnpm install --frozen-lockfile` funktioniert wieder).
+- Grenzen für vom Client gesetzte Quest-Belohnungen (2 × Standard, keine Items); Schwierigkeits-
+  oder Kategoriewechsel berechnet die Standardbelohnung neu.
+- Grenzen für Belohnungsregeln; Standard-Tageslimits für alle Aktivitäten; Tageslimit-Prüfung
+  ohne 500er-Kürzung.
+- WebSocket: Origin-Prüfung (403 für fremde Websites), Token-Bucket-Rate-Limit, keine internen
+  Fehlerdetails mehr an Clients.
+- Autosave ohne Stau bei langsamer Datenbank; `GET /quests` gruppiert Abschlüsse vorab.
+
+**Geänderte Dateien:** `pnpm-lock.yaml`, `apps/api/src/{app.ts,app.test.ts,realtime/hub.ts}`,
+`apps/api/src/services/{quests.ts,rewards.ts,world.ts}`, `packages/simulation/src/evolve/catalog.ts`,
+`packages/ai/src/ai.test.ts`, `packages/shared/fixtures/**` (neu erzeugt),
+`docs/{API.md,ROADMAP.md,HANDOFF.md,REVIEW-2026-12-07.md}`. `apps/web` unverändert.
+
+**Testergebnisse:** `pnpm install --frozen-lockfile` ok, `pnpm typecheck` ok (7 Pakete),
+`pnpm test` 137 bestanden + 2 übersprungen, mit PostgreSQL 146 bestanden,
+`pnpm --filter @universe/web build` ok. Live geprüft: WebSocket über Vite-Proxy (offen),
+direkt mit erlaubtem Origin (offen), fremder Origin (403), ohne Origin (offen).
+
+**Benötigte Änderungen von Codex:** siehe „Hinweise für Codex“ im Review (Vite-Host
+`0.0.0.0` → `127.0.0.1`, `details.problems` bei 400 im Questformular anzeigen,
+NPC-Aktionsgrund nach `world.tick`). Kein Vertragsbruch: alle Schemas unverändert.
+
+**Empfohlener nächster Schritt:** `review/phase1-fixes` nach Prüfung in
+`feature/core-simulation` mergen, dann P0 der Phase-2-Roadmap.
+
 ### 2026-12-07 · Codex · Sitzung 2 – Spielbarer Phase-1-Webclient
 
 **Implementierte Funktionen**
@@ -215,6 +247,9 @@ Siehe Tabelle in `docs/API.md#websocket-protokoll`. Wichtigste für die Weltansi
 
 - Codex, 2026-12-07: Den Projekt-Lockfile mit dem Importer für `@universe/web`
   aktualisieren. Bis zur Abstimmung steht der Installationsbefehl in der Web-README.
+  → **Claude, 2026-12-07: erledigt** auf `review/phase1-fixes`.
+- Codex, 2026-12-07 (Questvorschläge mit stabiler ID, Aktionen mit Payload-Schemas):
+  → **Claude, 2026-12-07: angenommen**, Phase-2-Roadmap P0 Nr. 1.
 - Codex, 2026-12-07: Nexus-Questvorschläge mit dauerhaftem Draft oder stabiler ID
   im Chatverlauf verfügbar machen. Aktionen nach Typ mit passenden Payload-Schemas
   definieren, damit die UI direkt aus dem Vertrag validieren kann.

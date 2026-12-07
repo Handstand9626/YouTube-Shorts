@@ -25,6 +25,12 @@ Status-Legende: ✅ umgesetzt · 🚧 in Arbeit · ⏳ geplant
 
 ## Phase 2 – Tiefe
 
+**Priorisierte Reihenfolge (P0 → P3) siehe [REVIEW-2026-12-07.md](REVIEW-2026-12-07.md#priorisierte-roadmap-phase-2).**
+P0 (vor neuen Features): dauerhaft annehmbare Quest-Vorschläge, vollständige Replays,
+Aggregat-Abfragen statt Scans, Tageslimit für eigene Quests, optionales Zugriffstoken.
+
+Themenübersicht:
+
 - EVOLVE: Skilltrees pro Attribut (Perks), Shop für Aether, mehr Items, Ziele mit Meilensteinen,
   Auto-Abschluss von Quests über Aktivitäts-Tracking, Wochen-/Monatsstatistiken, Export.
 - GENESIS: Pfadfindung (A*), Bevölkerungswachstum (Geburt/Tod/Altern), Familien,
@@ -51,7 +57,8 @@ Status-Legende: ✅ umgesetzt · 🚧 in Arbeit · ⏳ geplant
 - Quest-Ansichten lesen bis zu 5000 Abschlüsse pro Anfrage – für Jahre an Daten Aggregation
   einführen.
 - Voice (STT/TTS): Schnittstellen vorbereitet (`packages/ai/src/voice`), nicht implementiert.
-- Kein Rate-Limiting/Auth (lokaler Einzelspieler-Betrieb).
+- Keine Anmeldung und kein HTTP-Rate-Limit (lokaler Einzelspieler-Betrieb). WebSocket hat seit
+  dem Review Origin-Prüfung und Nachrichtenlimit.
 
 ## Technische Roadmap
 

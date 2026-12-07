@@ -102,21 +102,41 @@ die Insel gehen) und der aktualisierte `player`. Ideal für Belohnungs-Animation
 
 ### Standard-Belohnungsregeln (konfigurierbar)
 
-| Aktivität | Einheit | Belohnung |
-|---|---|---|
-| Programmieren | 30 min | +100 XP, +10 Æ, Programming +20, Focus +5, **+25 Forschung** |
-| Lesen | 20 min | +50 XP, +5 Æ, Knowledge +10, **+5 Forschung** |
-| Persönliche Aufgabe | 1 Stück | +50 XP, +5 Æ, Focus +5, **+10 Holz, +10 Stein** (= 20 Baumaterialien) |
-| Sport | 30 min | +80 XP, +8 Æ, Strength +20, **+20 Nahrung** |
-| Lernen | 30 min | +80 XP, +8 Æ, Intelligence +15, Knowledge +5, **+15 Forschung** |
-| Kreativ | 30 min | +70 XP, +7 Æ, Creativity +20, **+5 Holz, +5 Stein** |
-| Sozial | 30 min | +50 XP, +5 Æ, Communication +15, **+10 Nahrung** |
-| Meditation | 15 min | +30 XP, +3 Æ, Focus +10 |
+| Aktivität | Einheit | Belohnung | Tageslimit (Default) |
+|---|---|---|---|
+| Programmieren | 30 min | +100 XP, +10 Æ, Programming +20, Focus +5, **+25 Forschung** | 600 min |
+| Lesen | 20 min | +50 XP, +5 Æ, Knowledge +10, **+5 Forschung** | 300 min |
+| Persönliche Aufgabe | 1 Stück | +50 XP, +5 Æ, Focus +5, **+10 Holz, +10 Stein** (= 20 Baumaterialien) | 20 Stück |
+| Sport | 30 min | +80 XP, +8 Æ, Strength +20, **+20 Nahrung** | 240 min |
+| Lernen | 30 min | +80 XP, +8 Æ, Intelligence +15, Knowledge +5, **+15 Forschung** | 480 min |
+| Kreativ | 30 min | +70 XP, +7 Æ, Creativity +20, **+5 Holz, +5 Stein** | 360 min |
+| Sozial | 30 min | +50 XP, +5 Æ, Communication +15, **+10 Nahrung** | 360 min |
+| Meditation | 15 min | +30 XP, +3 Æ, Focus +10 | 120 min |
 
-Belohnung = `floor(menge / unitSize × reward)` (anteilig). `dailyUnitCap` begrenzt optional die
-belohnten Einheiten pro Tag und Aktivität (Default `null` = unbegrenzt; z. B.
+Belohnung = `floor(menge / unitSize × reward)` (anteilig). `dailyUnitCap` begrenzt die belohnten
+Einheiten pro Tag und Aktivität (`null` = unbegrenzt; z. B.
 `PUT /rewards/rules/reading { "dailyUnitCap": 120 }`). Über der Grenze wird die Aktivität
-gespeichert, aber mit 0 belohnt.
+gespeichert, aber mit 0 belohnt. Spielstände von vor dem 2026-12-07 behalten ihre gespeicherten
+Regeln (ohne Limit) bis `POST /rewards/rules/reset`.
+
+**Grenzen für Regeländerungen:** Die Belohnung pro Einheit darf eine „hard“-Quest nicht
+übersteigen (siehe unten), Minuten-Einheiten sind mindestens 10 Minuten lang. Sonst
+`400 VALIDATION_ERROR` mit `details.problems`.
+
+### Grenzen für vom Client gesetzte Quest-Belohnungen
+
+`POST /quests` und `PATCH /quests/:id` mit `reward` prüfen gegen die Schwierigkeit
+(`questRewardLimits`, Faktor 2 × Standard):
+
+| Schwierigkeit | XP | Währung | Attributpunkte gesamt | Ressourcen gesamt | Items |
+|---|---|---|---|---|---|
+| easy | 50 | 10 | 25 | 50 | keine |
+| normal | 100 | 20 | 50 | 100 | keine |
+| hard | 200 | 40 | 100 | 200 | keine |
+
+Überschreitung → `400 VALIDATION_ERROR`, `details: { difficulty, problems: string[] }`.
+Ändert `PATCH` nur Schwierigkeit oder Kategorie (ohne `reward`), wird die Standardbelohnung neu
+berechnet. Nexus-Vorschläge liegen immer innerhalb dieser Grenzen (getestet).
 
 ## GENESIS / ORIGIN – Welt
 
@@ -210,6 +230,12 @@ Verbindung: `ws://127.0.0.1:3001/ws`. Jede Nachricht ist JSON `{ type, ts, paylo
 (`ServerEventSchema`). Unbekannte `type`s ignorieren.
 
 Nach dem Verbinden sendet der Server: `hello` → `world.snapshot` → `simulation.state`.
+
+**Origin-Prüfung:** Browser-Verbindungen müssen einen `Origin` aus `CORS_ORIGIN` haben oder
+Same-Origin sein (z. B. über den Vite-Proxy); sonst antwortet der Upgrade mit `403`.
+Verbindungen ohne `Origin` (CLI, Tests) sind erlaubt.
+**Rate-Limit:** pro Verbindung 30 Nachrichten Burst, danach 10 pro Sekunde; Überschuss wird
+ohne Antwort verworfen. Interne Fehler werden als `error` mit generischer Meldung gemeldet.
 
 | `type` | Kanal | Payload | Wann |
 |---|---|---|---|
