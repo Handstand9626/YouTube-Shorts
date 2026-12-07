@@ -139,16 +139,16 @@ export function defaultQuestReward(category: QuestCategory, difficulty: QuestDif
 // ---------------------------------------------------------------------------
 
 export const TITLES: Title[] = [
-  { id: "adventurer", name: "Abenteurer", description: "Erste Quest abgeschlossen." },
+  { id: "adventurer", name: "Abenteuerherz", description: "Erste Quest abgeschlossen." },
   { id: "dutiful", name: "Pflichtbewusst", description: "10 Quests abgeschlossen." },
-  { id: "questmaster", name: "Questmeister", description: "50 Quests abgeschlossen." },
-  { id: "climber", name: "Aufsteiger", description: "Level 5 erreicht." },
-  { id: "veteran", name: "Veteran", description: "Level 10 erreicht." },
-  { id: "codesmith", name: "Code-Schmied", description: "10 Stunden programmiert." },
+  { id: "questmaster", name: "Questlegende", description: "50 Quests abgeschlossen." },
+  { id: "climber", name: "Aufstrebend", description: "Level 5 erreicht." },
+  { id: "veteran", name: "Erfahren", description: "Level 10 erreicht." },
+  { id: "codesmith", name: "Code-Talent", description: "10 Stunden programmiert." },
   { id: "bookworm", name: "Bücherwurm", description: "10 Stunden gelesen." },
-  { id: "athlete", name: "Athlet", description: "10 Stunden Sport." },
+  { id: "athlete", name: "Sportskanone", description: "10 Stunden Sport." },
   { id: "steadfast", name: "Beständig", description: "7 Tage Serie." },
-  { id: "founder", name: "Gründer", description: "500 Ressourcen an die Insel geschickt." },
+  { id: "founder", name: "Herz der Insel", description: "500 Ressourcen an die Insel geschickt." },
 ];
 
 export interface AchievementRule extends AchievementDefinition {
@@ -179,7 +179,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "quests_50",
-    name: "Questmeister",
+    name: "Questlegende",
     description: "Schließe 50 Quests ab.",
     hidden: false,
     reward: reward({ xp: 300 }),
@@ -188,7 +188,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "level_5",
-    name: "Aufsteiger",
+    name: "Aufstrebend",
     description: "Erreiche Level 5.",
     hidden: false,
     reward: reward({ currency: 100 }),
@@ -197,7 +197,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "level_10",
-    name: "Veteran",
+    name: "Erfahren",
     description: "Erreiche Level 10.",
     hidden: false,
     reward: reward({ currency: 250 }),
@@ -206,7 +206,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "code_10h",
-    name: "Code-Schmied",
+    name: "Code-Talent",
     description: "Programmiere insgesamt 10 Stunden.",
     hidden: false,
     reward: reward({ xp: 150 }),
@@ -224,7 +224,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "athlete_10h",
-    name: "Athlet",
+    name: "Sportskanone",
     description: "Treibe insgesamt 10 Stunden Sport.",
     hidden: false,
     reward: reward({ xp: 150 }),
@@ -242,7 +242,7 @@ export const ACHIEVEMENTS: AchievementRule[] = [
   },
   {
     id: "founder",
-    name: "Gründer",
+    name: "Herz der Insel",
     description: "Schicke insgesamt 500 Ressourcen an deine Insel.",
     hidden: false,
     reward: reward({ xp: 200 }),

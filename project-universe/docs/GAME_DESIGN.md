@@ -38,16 +38,16 @@ Siehe Tabelle in `docs/API.md`. Belohnungen sind anteilig (`floor`), Regeln sind
 ### Achievements & Titel
 | ID | Bedingung | Belohnung |
 |---|---|---|
-| `first_quest` | 1 Quest | +25 XP, Titel „Abenteurer“ |
+| `first_quest` | 1 Quest | +25 XP, Titel „Abenteuerherz“ |
 | `quests_10` | 10 Quests | +100 XP, Titel „Pflichtbewusst“ |
-| `quests_50` | 50 Quests | +300 XP, Titel „Questmeister“ |
-| `level_5` | Level 5 | +100 Æ, Titel „Aufsteiger“ |
-| `level_10` | Level 10 | +250 Æ, Titel „Veteran“ |
-| `code_10h` | 600 min Programmieren | +150 XP, Titel „Code-Schmied“ |
+| `quests_50` | 50 Quests | +300 XP, Titel „Questlegende“ |
+| `level_5` | Level 5 | +100 Æ, Titel „Aufstrebend“ |
+| `level_10` | Level 10 | +250 Æ, Titel „Erfahren“ |
+| `code_10h` | 600 min Programmieren | +150 XP, Titel „Code-Talent“ |
 | `reader_10h` | 600 min Lesen | +150 XP, Titel „Bücherwurm“ |
-| `athlete_10h` | 600 min Sport | +150 XP, Titel „Athlet“ |
+| `athlete_10h` | 600 min Sport | +150 XP, Titel „Sportskanone“ |
 | `streak_7` | 7 Tage Serie | +200 XP, Titel „Beständig“ |
-| `founder` | 500 Ressourcen an die Insel | +200 XP, Titel „Gründer“ |
+| `founder` | 500 Ressourcen an die Insel | +200 XP, Titel „Herz der Insel“ |
 
 ### Inventar & Währung
 - Währung **Aether (Æ)** aus Quests, Aktivitäten, Level-Ups. (Shop → Roadmap.)

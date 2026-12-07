@@ -63,7 +63,7 @@ export const MOCK_PLAYER: PlayerView = {
   updatedAt: MOCK_NOW,
   version: 19,
   levelProgress: { level: 3, totalXp: 450, xpIntoLevel: 68, xpForNextLevel: 519, progress: 0.131 },
-  titles: [{ id: "adventurer", name: "Abenteurer", description: "Erste Quest abgeschlossen." }],
+  titles: [{ id: "adventurer", name: "Abenteuerherz", description: "Erste Quest abgeschlossen." }],
 };
 
 const reward = (xp: number, extra: Partial<QuestView["reward"]> = {}): QuestView["reward"] => ({
@@ -244,7 +244,7 @@ const npc = (
   needs: { hunger: 72, energy: 64, social: 55, comfort: 80 },
   relationships: [{ npcId: id === "npc_1" ? "npc_2" : "npc_1", affinity: 35, familiarity: 40, lastInteractionTick: 1250 }],
   memories: [
-    { tick: 1200, kind: "player", text: "Die Gründerin hat 25 Forschungspunkte geschickt.", importance: 0.7, npcId: null },
+    { tick: 1200, kind: "player", text: "Reisende Person hat uns 25 Forschungspunkte geschickt.", importance: 0.7, npcId: null },
   ],
   schedule: { wakeHour: 6, workStartHour: 7, workEndHour: 15, sleepHour: 22 },
   position: { x, y },
@@ -260,7 +260,7 @@ const npc = (
     {
       id: "goal_1",
       kind: "masterSkill",
-      description: "Will Meister im eigenen Handwerk werden.",
+      description: "Stufe 60 im eigenen Handwerk erreichen",
       progress: 0.4,
       targetValue: 60,
       targetNpcId: null,
