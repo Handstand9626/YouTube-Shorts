@@ -83,14 +83,15 @@ model RewardRule {
   enabled      Boolean
 }
 
-/// Rolling world snapshots (WorldState JSON + sha256 checksum). Newest valid one is loaded.
+/// Rolling world snapshots. `data` is the exact JSON text of WorldState (TEXT, not JSONB, so the
+/// sha256 checksum stays byte-exact). The newest snapshot with a valid checksum + schema is loaded.
 model WorldSnapshot {
   id            Int      @id @default(autoincrement())
   worldId       String
   tick          Int
   schemaVersion Int
   checksum      String
-  data          Json
+  data          String
   savedAt       DateTime @default(now())
 
   @@index([worldId, id])
