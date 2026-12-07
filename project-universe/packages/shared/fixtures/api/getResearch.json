@@ -1,0 +1,58 @@
+{
+  "research": {
+    "activeTechId": "cropRotation",
+    "progress": {
+      "cropRotation": 42.28
+    },
+    "unlocked": []
+  },
+  "techs": [
+    {
+      "id": "cropRotation",
+      "name": "Fruchtwechsel",
+      "description": "Farmen produzieren 20 % mehr Nahrung.",
+      "cost": 60,
+      "requires": [],
+      "status": "active",
+      "progress": 42.28
+    },
+    {
+      "id": "betterTools",
+      "name": "Bessere Werkzeuge",
+      "description": "Holzfällerlager und Steinbrüche produzieren 20 % mehr.",
+      "cost": 80,
+      "requires": [],
+      "status": "available",
+      "progress": 0
+    },
+    {
+      "id": "masonry",
+      "name": "Steinmetzkunst",
+      "description": "Baustellen kommen 25 % schneller voran.",
+      "cost": 100,
+      "requires": [],
+      "status": "available",
+      "progress": 0
+    },
+    {
+      "id": "writing",
+      "name": "Schrift",
+      "description": "Bibliotheken erzeugen 25 % mehr Forschung.",
+      "cost": 120,
+      "requires": [],
+      "status": "available",
+      "progress": 0
+    },
+    {
+      "id": "granary",
+      "name": "Kornspeicher",
+      "description": "Im Winter liefern Farmen 40 % statt 25 % ihres Ertrags.",
+      "cost": 150,
+      "requires": [
+        "cropRotation"
+      ],
+      "status": "locked",
+      "progress": 0
+    }
+  ]
+}

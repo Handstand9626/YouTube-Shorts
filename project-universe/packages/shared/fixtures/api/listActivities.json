@@ -1,0 +1,49 @@
+{
+  "activities": [
+    {
+      "id": "act_5d5dc420ba67454ba998",
+      "playerId": "local",
+      "type": "programming",
+      "minutes": 60,
+      "count": null,
+      "note": "API gebaut",
+      "reward": {
+        "xp": 200,
+        "currency": 20,
+        "attributes": {
+          "programming": 40,
+          "focus": 10
+        },
+        "resources": {
+          "research": 50
+        },
+        "items": []
+      },
+      "idempotencyKey": null,
+      "dayKey": "2026-12-07",
+      "createdAt": "2026-12-07T18:00:00.000Z"
+    },
+    {
+      "id": "act_d73f9a0c960b40f8962e",
+      "playerId": "local",
+      "type": "exercise",
+      "minutes": 30,
+      "count": null,
+      "note": null,
+      "reward": {
+        "xp": 80,
+        "currency": 8,
+        "attributes": {
+          "strength": 20
+        },
+        "resources": {
+          "food": 20
+        },
+        "items": []
+      },
+      "idempotencyKey": null,
+      "dayKey": "2026-12-06",
+      "createdAt": "2026-12-06T09:00:00.000Z"
+    }
+  ]
+}

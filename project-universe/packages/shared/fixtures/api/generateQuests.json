@@ -1,0 +1,60 @@
+{
+  "quests": [
+    {
+      "id": "q_b04a95d7f66f4c6896cb",
+      "title": "Einer Person eine nette Nachricht schreiben",
+      "description": "Ein ehrliches Dankeschön oder ein kurzes Hallo.",
+      "recurrence": "once",
+      "origin": "generated",
+      "category": "social",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "communication": 5
+        },
+        "resources": {
+          "food": 7
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": "2026-12-07T22:59:59.000Z",
+      "periodKey": "ONCE",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_bca9f920cef74bf2bc37",
+      "title": "15 Seiten lesen",
+      "description": "Sachbuch, Roman oder Fachartikel – Hauptsache bewusst gelesen.",
+      "recurrence": "once",
+      "origin": "generated",
+      "category": "reading",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": "2026-12-07T22:59:59.000Z",
+      "periodKey": "ONCE",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    }
+  ]
+}

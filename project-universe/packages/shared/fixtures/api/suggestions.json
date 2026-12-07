@@ -1,0 +1,65 @@
+{
+  "suggestions": [
+    {
+      "title": "Ein echtes Gespräch führen",
+      "description": "Mit jemandem, den du länger nicht gesprochen hast.",
+      "category": "social",
+      "recurrence": "once",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "communication": 5
+        },
+        "resources": {
+          "food": 7
+        },
+        "items": []
+      },
+      "reason": "Kommunikation ist dein schwächstes Attribut (Stufe 1).",
+      "expiresAt": "2026-12-07T22:59:59.000Z"
+    },
+    {
+      "title": "Einen langen Artikel lesen",
+      "description": "Lies einen Artikel zu Ende und notiere eine Erkenntnis.",
+      "category": "reading",
+      "recurrence": "once",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "reason": "Die Bibliothek erforscht „Fruchtwechsel“ (42/60) – dein Lernen beschleunigt die Forschung.",
+      "expiresAt": "2026-12-07T22:59:59.000Z"
+    },
+    {
+      "title": "15 Minuten kreativ sein",
+      "description": "Zeichnen, schreiben, musizieren oder etwas bauen.",
+      "category": "creative",
+      "recurrence": "once",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "creativity": 5
+        },
+        "resources": {
+          "wood": 5,
+          "stone": 2
+        },
+        "items": []
+      },
+      "reason": "Etwas Abwechslung: Darin hast du bisher am wenigsten Zeit investiert.",
+      "expiresAt": "2026-12-07T22:59:59.000Z"
+    }
+  ]
+}

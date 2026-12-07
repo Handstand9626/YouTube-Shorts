@@ -1,0 +1,16 @@
+{
+  "building": {
+    "id": "b_9",
+    "type": "house",
+    "x": 18,
+    "y": 8,
+    "status": "construction",
+    "progress": 0,
+    "workRequired": 40,
+    "workerIds": [],
+    "residentIds": [],
+    "efficiency": 1,
+    "createdAtTick": 180,
+    "completedAtTick": null
+  }
+}

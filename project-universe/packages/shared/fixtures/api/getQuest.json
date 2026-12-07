@@ -1,0 +1,29 @@
+{
+  "id": "q_daily_code",
+  "title": "30 Minuten programmieren",
+  "description": "Arbeite fokussiert an einem Projekt.",
+  "recurrence": "daily",
+  "origin": "system",
+  "category": "programming",
+  "difficulty": "normal",
+  "reward": {
+    "xp": 100,
+    "currency": 10,
+    "attributes": {
+      "programming": 20,
+      "focus": 5
+    },
+    "resources": {
+      "research": 25
+    },
+    "items": []
+  },
+  "status": "active",
+  "createdAt": "2026-12-07T18:00:00.000Z",
+  "updatedAt": "2026-12-07T18:00:00.000Z",
+  "expiresAt": null,
+  "periodKey": "D:2026-12-07",
+  "completedThisPeriod": true,
+  "lastCompletedAt": "2026-12-07T18:00:00.000Z",
+  "available": false
+}

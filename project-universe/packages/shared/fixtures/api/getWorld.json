@@ -1,0 +1,848 @@
+{
+  "id": "main",
+  "name": "Aurora",
+  "seed": "universe-001",
+  "time": {
+    "tick": 240,
+    "day": 1,
+    "year": 1,
+    "season": "spring",
+    "dayOfSeason": 2,
+    "hour": 16,
+    "minute": 0,
+    "daylight": 0.831,
+    "isNight": false
+  },
+  "weather": {
+    "current": "cloudy",
+    "temperature": 15.9,
+    "sinceTick": 108,
+    "nextChangeTick": 252
+  },
+  "map": {
+    "width": 48,
+    "height": 48,
+    "tiles": "~~~~~~~~~~~~~~wwwwwwwbbbbbbwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwwwbbbbbbwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwwbffffbbwwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwbbffffffgbwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwbbfffffffggbwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwbbfffffffggbbbwwww~~~~~www~~~~~~~~~~w~~~~~~wwwbbbfffffffgggggbbbbwww~~wwwww~~~~~~~~~w~~~~~wwwbfffffffffgggggggggbbwwwwwwwww~~~~~~~~~~~~wwwwwbffffffffffgggggggggggbbwwwwwwww~~~~~w~~~~wwwwwbfffffffffffgggggggggggggbbwwwwww~~www~~~~~wwwbbfffffffffffffggggggggggggffbwwww~~~ww~~~~~~wwwbbffffffffffffgggggggggggggffbwwww~~~~~~~~~~~wwbbffffffffffffgggggggggggggfffgbww~~~~~~~~~~~wwbbffffffffffffgggggggggggggggfggbww~~~~~~~~~wwwbffffffffffffffggggggggggggggggggbww~~~~~~~~wwwwbfffggfffffffffgggggghhhfggggggggbw~~~~~~~~~wwbbfffggggggffgggggggggfhhffffggggggbww~~~~~~~~wbbgggggggggggggggggggfffhhfffffgggggbw~~~~~~~~~wbggggggggggggggggggggffhhhfffffgggggbw~~~~~~~~wwbggggggggggggggggggggfffhhfffffgggggbw~~~~~~~~~wwggggggggggggggggggggffffffffffgggggbw~~~~~~~~~wbggggggggggggggggghhhhfffffffffgggggbww~~~~~~~wwbggggggggggggggggghhhffffffffffggggbww~~~~~~~~wwffggggggggggggggggghfffffffffffggggbww~~~~~~~~~wffffffgggggggggggggfffffffffffggggbwww~~~~~~~~wwfffffffgggggggggggffffffffffffggggbbww~~~~~~~~wwbfffffffggggggggggffffffffffffgggggbww~~~~~~~~wwbffffffffffffggggfffffffffffffggggbbwww~~~~~~~wwbffffffffffffffffffffffffffffffggggbww~~~~~ww~wwbbffffffffffffffffffffffffffffggfggbww~~~~~wwwwwwbffffffffffffffffffffffffffffggffbbww~~~~~wwwwwwbffffffffffffffffffffffffffffffffbww~~~~~~wwwwwbffffffffffffffffffffffffffffffffgbww~~~~~~wwwwwwffffffffffffgggfffffffffffffffffbbw~~~~~~~wwwwwwbffffffffffgggggfffffffggggfffffbww~~~~~~~wwwwwwwbfffffffggggggggfffffggggggfffgbw~~~~~~~~wwwwwwwwbffffgggggggggggfffggggggggfggw~~~~~~~~~wwwwww~wwbffgggggggggggggggggggggggggbw~~~~~~~~~wwwww~~~wwwbbgggggggggggggggggggggggbww~~~~~~~~~~~www~~~~~wwbbbggggggggggggggbbbbggbww~~~~~~~~~~~~www~w~~~~~wwwbggggggggggggbbwwwwwwww~~~~~~~~~~~~wwwww~~~~~~~wbbgggggggbbbbwwwwwwww~~~~~~~~~~~~~~wwww~~~~~~~~~wbggggbbbbbwwww~~~~~~~~~~~~~~~~~~wwwwww~~~~~~~~~~wwbbwwwwwww~~~~~~~~~~~~~~~~~~~~~wwwwww~~ww~~~~~~~~www~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwww~~~w~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwwwwww~ww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~wwbbwwwwwww~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  },
+  "resources": {
+    "food": 236.09,
+    "wood": 83.97,
+    "stone": 58.29,
+    "research": 51.95
+  },
+  "buildings": [
+    {
+      "id": "b_1",
+      "type": "house",
+      "x": 23,
+      "y": 23,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_1",
+        "npc_2",
+        "npc_3",
+        "npc_4"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_2",
+      "type": "farm",
+      "x": 21,
+      "y": 21,
+      "status": "active",
+      "progress": 30,
+      "workRequired": 30,
+      "workerIds": [
+        "npc_2",
+        "npc_7",
+        "npc_17",
+        "npc_1"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_3",
+      "type": "lumberCamp",
+      "x": 25,
+      "y": 23,
+      "status": "active",
+      "progress": 30,
+      "workRequired": 30,
+      "workerIds": [
+        "npc_19",
+        "npc_16",
+        "npc_5"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_4",
+      "type": "quarry",
+      "x": 28,
+      "y": 18,
+      "status": "active",
+      "progress": 35,
+      "workRequired": 35,
+      "workerIds": [
+        "npc_10",
+        "npc_3",
+        "npc_12"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_5",
+      "type": "library",
+      "x": 21,
+      "y": 23,
+      "status": "active",
+      "progress": 60,
+      "workRequired": 60,
+      "workerIds": [
+        "npc_9",
+        "npc_8"
+      ],
+      "residentIds": [],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_6",
+      "type": "house",
+      "x": 21,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_5",
+        "npc_6",
+        "npc_7",
+        "npc_8"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_7",
+      "type": "house",
+      "x": 23,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_9",
+        "npc_10",
+        "npc_11",
+        "npc_12"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_8",
+      "type": "house",
+      "x": 25,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_13",
+        "npc_14",
+        "npc_15",
+        "npc_16"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_9",
+      "type": "house",
+      "x": 18,
+      "y": 8,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_17",
+        "npc_18",
+        "npc_19",
+        "npc_20"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 180,
+      "completedAtTick": 219
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_1",
+      "name": "Nora Rohde",
+      "age": 49,
+      "profession": "farmer",
+      "position": {
+        "x": 23,
+        "y": 23
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_1",
+        "target": {
+          "x": 23,
+          "y": 23
+        },
+        "startedAtTick": 228,
+        "untilTick": 241,
+        "reason": "erschöpft"
+      },
+      "mood": 70.6,
+      "needs": {
+        "hunger": 59.4,
+        "energy": 60.7,
+        "social": 64.6,
+        "comfort": 100
+      },
+      "homeId": "b_1",
+      "workplaceId": "b_2"
+    },
+    {
+      "id": "npc_2",
+      "name": "Elif Fischer",
+      "age": 46,
+      "profession": "farmer",
+      "position": {
+        "x": 23,
+        "y": 23
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_1",
+        "target": {
+          "x": 23,
+          "y": 23
+        },
+        "startedAtTick": 238,
+        "untilTick": 250,
+        "reason": "erschöpft"
+      },
+      "mood": 64.23,
+      "needs": {
+        "hunger": 93.7,
+        "energy": 37.5,
+        "social": 70.7,
+        "comfort": 100
+      },
+      "homeId": "b_1",
+      "workplaceId": "b_2"
+    },
+    {
+      "id": "npc_3",
+      "name": "Oskar Krüger",
+      "age": 61,
+      "profession": "miner",
+      "position": {
+        "x": 23,
+        "y": 23
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_1",
+        "target": {
+          "x": 23,
+          "y": 23
+        },
+        "startedAtTick": 236,
+        "untilTick": 251,
+        "reason": "erschöpft"
+      },
+      "mood": 63.7,
+      "needs": {
+        "hunger": 49.5,
+        "energy": 33,
+        "social": 88.5,
+        "comfort": 100
+      },
+      "homeId": "b_1",
+      "workplaceId": "b_4"
+    },
+    {
+      "id": "npc_4",
+      "name": "Sofia Frank",
+      "age": 42,
+      "profession": "builder",
+      "position": {
+        "x": 25,
+        "y": 20
+      },
+      "action": {
+        "type": "forage",
+        "targetId": null,
+        "target": {
+          "x": 25,
+          "y": 20
+        },
+        "startedAtTick": 231,
+        "untilTick": 241,
+        "reason": "sammelt Beeren und Kräuter"
+      },
+      "mood": 79.51,
+      "needs": {
+        "hunger": 93,
+        "energy": 43.6,
+        "social": 72.45,
+        "comfort": 100
+      },
+      "homeId": "b_1",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_5",
+      "name": "Jakob Fischer",
+      "age": 27,
+      "profession": "woodcutter",
+      "position": {
+        "x": 24,
+        "y": 21
+      },
+      "action": {
+        "type": "socialize",
+        "targetId": "npc_8",
+        "target": {
+          "x": 24,
+          "y": 20
+        },
+        "startedAtTick": 240,
+        "untilTick": 248,
+        "reason": "möchte mit Finn Vogt reden"
+      },
+      "mood": 71.19,
+      "needs": {
+        "hunger": 63.6,
+        "energy": 38.8,
+        "social": 40.6,
+        "comfort": 100
+      },
+      "homeId": "b_6",
+      "workplaceId": "b_3"
+    },
+    {
+      "id": "npc_6",
+      "name": "Mira Vogt",
+      "age": 62,
+      "profession": "builder",
+      "position": {
+        "x": 21,
+        "y": 25
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_6",
+        "target": {
+          "x": 21,
+          "y": 25
+        },
+        "startedAtTick": 232,
+        "untilTick": 244,
+        "reason": "erschöpft"
+      },
+      "mood": 70.32,
+      "needs": {
+        "hunger": 96.5,
+        "energy": 51.3,
+        "social": 77.95,
+        "comfort": 100
+      },
+      "homeId": "b_6",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_7",
+      "name": "Ben Krüger",
+      "age": 18,
+      "profession": "farmer",
+      "position": {
+        "x": 21,
+        "y": 25
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_6",
+        "target": {
+          "x": 21,
+          "y": 25
+        },
+        "startedAtTick": 234,
+        "untilTick": 248,
+        "reason": "erschöpft"
+      },
+      "mood": 70.08,
+      "needs": {
+        "hunger": 61.85,
+        "energy": 48,
+        "social": 52.6,
+        "comfort": 100
+      },
+      "homeId": "b_6",
+      "workplaceId": "b_2"
+    },
+    {
+      "id": "npc_8",
+      "name": "Finn Vogt",
+      "age": 41,
+      "profession": "scholar",
+      "position": {
+        "x": 24,
+        "y": 20
+      },
+      "action": {
+        "type": "socialize",
+        "targetId": "npc_4",
+        "target": {
+          "x": 24,
+          "y": 20
+        },
+        "startedAtTick": 234,
+        "untilTick": 242,
+        "reason": "möchte mit Sofia Frank reden"
+      },
+      "mood": 73.12,
+      "needs": {
+        "hunger": 59.4,
+        "energy": 32.8,
+        "social": 86.8,
+        "comfort": 100
+      },
+      "homeId": "b_6",
+      "workplaceId": "b_5"
+    },
+    {
+      "id": "npc_9",
+      "name": "Emil Lind",
+      "age": 53,
+      "profession": "scholar",
+      "position": {
+        "x": 21,
+        "y": 22
+      },
+      "action": {
+        "type": "socialize",
+        "targetId": "npc_17",
+        "target": {
+          "x": 21,
+          "y": 22
+        },
+        "startedAtTick": 240,
+        "untilTick": 247,
+        "reason": "möchte mit Oskar Stein reden"
+      },
+      "mood": 67.1,
+      "needs": {
+        "hunger": 61.7,
+        "energy": 38.8,
+        "social": 62.6,
+        "comfort": 100
+      },
+      "homeId": "b_7",
+      "workplaceId": "b_5"
+    },
+    {
+      "id": "npc_10",
+      "name": "Hanna Rohde",
+      "age": 52,
+      "profession": "miner",
+      "position": {
+        "x": 23,
+        "y": 25
+      },
+      "action": {
+        "type": "eat",
+        "targetId": null,
+        "target": {
+          "x": 23,
+          "y": 25
+        },
+        "startedAtTick": 234,
+        "untilTick": 241,
+        "reason": "Essenszeit"
+      },
+      "mood": 63.65,
+      "needs": {
+        "hunger": 100,
+        "energy": 33.7,
+        "social": 64.3,
+        "comfort": 100
+      },
+      "homeId": "b_7",
+      "workplaceId": "b_4"
+    },
+    {
+      "id": "npc_11",
+      "name": "Yara Krüger",
+      "age": 28,
+      "profession": "woodcutter",
+      "position": {
+        "x": 22,
+        "y": 21
+      },
+      "action": {
+        "type": "forage",
+        "targetId": null,
+        "target": {
+          "x": 22,
+          "y": 21
+        },
+        "startedAtTick": 231,
+        "untilTick": 241,
+        "reason": "sammelt Beeren und Kräuter"
+      },
+      "mood": 74.68,
+      "needs": {
+        "hunger": 93,
+        "energy": 37,
+        "social": 57.6,
+        "comfort": 100
+      },
+      "homeId": "b_7",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_12",
+      "name": "Oskar Arnold",
+      "age": 49,
+      "profession": "miner",
+      "position": {
+        "x": 23,
+        "y": 25
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_7",
+        "target": {
+          "x": 23,
+          "y": 25
+        },
+        "startedAtTick": 234,
+        "untilTick": 250,
+        "reason": "erschöpft"
+      },
+      "mood": 75.14,
+      "needs": {
+        "hunger": 60.45,
+        "energy": 40.9,
+        "social": 76.3,
+        "comfort": 100
+      },
+      "homeId": "b_7",
+      "workplaceId": "b_4"
+    },
+    {
+      "id": "npc_13",
+      "name": "Frieda Winter",
+      "age": 36,
+      "profession": "builder",
+      "position": {
+        "x": 20,
+        "y": 29
+      },
+      "action": {
+        "type": "forage",
+        "targetId": null,
+        "target": {
+          "x": 20,
+          "y": 29
+        },
+        "startedAtTick": 231,
+        "untilTick": 242,
+        "reason": "sammelt Beeren und Kräuter"
+      },
+      "mood": 70.45,
+      "needs": {
+        "hunger": 93,
+        "energy": 37.9,
+        "social": 63.95,
+        "comfort": 100
+      },
+      "homeId": "b_8",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_14",
+      "name": "Paul Rohde",
+      "age": 51,
+      "profession": "builder",
+      "position": {
+        "x": 25,
+        "y": 25
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_8",
+        "target": {
+          "x": 25,
+          "y": 25
+        },
+        "startedAtTick": 239,
+        "untilTick": 253,
+        "reason": "erschöpft"
+      },
+      "mood": 73.38,
+      "needs": {
+        "hunger": 93,
+        "energy": 36.7,
+        "social": 82,
+        "comfort": 100
+      },
+      "homeId": "b_8",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_15",
+      "name": "Hanna Winter",
+      "age": 47,
+      "profession": "farmer",
+      "position": {
+        "x": 25,
+        "y": 25
+      },
+      "action": {
+        "type": "eat",
+        "targetId": null,
+        "target": {
+          "x": 25,
+          "y": 25
+        },
+        "startedAtTick": 237,
+        "untilTick": 242,
+        "reason": "Essenszeit"
+      },
+      "mood": 69.09,
+      "needs": {
+        "hunger": 100,
+        "energy": 46.9,
+        "social": 80.45,
+        "comfort": 100
+      },
+      "homeId": "b_8",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_16",
+      "name": "Lena Wald",
+      "age": 61,
+      "profession": "woodcutter",
+      "position": {
+        "x": 25,
+        "y": 25
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_8",
+        "target": {
+          "x": 25,
+          "y": 25
+        },
+        "startedAtTick": 228,
+        "untilTick": 241,
+        "reason": "erschöpft"
+      },
+      "mood": 69.71,
+      "needs": {
+        "hunger": 57.9,
+        "energy": 61,
+        "social": 51.6,
+        "comfort": 100
+      },
+      "homeId": "b_8",
+      "workplaceId": "b_3"
+    },
+    {
+      "id": "npc_17",
+      "name": "Oskar Stein",
+      "age": 58,
+      "profession": "farmer",
+      "position": {
+        "x": 19,
+        "y": 19
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_9",
+        "target": {
+          "x": 18,
+          "y": 8
+        },
+        "startedAtTick": 240,
+        "untilTick": 259,
+        "reason": "erschöpft"
+      },
+      "mood": 64.45,
+      "needs": {
+        "hunger": 64.3,
+        "energy": 38.2,
+        "social": 78.6,
+        "comfort": 65.9
+      },
+      "homeId": "b_9",
+      "workplaceId": "b_2"
+    },
+    {
+      "id": "npc_18",
+      "name": "Noah Rohde",
+      "age": 41,
+      "profession": "scholar",
+      "position": {
+        "x": 22,
+        "y": 8
+      },
+      "action": {
+        "type": "forage",
+        "targetId": null,
+        "target": {
+          "x": 22,
+          "y": 8
+        },
+        "startedAtTick": 238,
+        "untilTick": 248,
+        "reason": "sammelt Beeren und Kräuter"
+      },
+      "mood": 57.09,
+      "needs": {
+        "hunger": 77.6,
+        "energy": 48.4,
+        "social": 65.5,
+        "comfort": 56.6
+      },
+      "homeId": "b_9",
+      "workplaceId": null
+    },
+    {
+      "id": "npc_19",
+      "name": "Ida Fischer",
+      "age": 43,
+      "profession": "woodcutter",
+      "position": {
+        "x": 23,
+        "y": 21
+      },
+      "action": {
+        "type": "sleep",
+        "targetId": "b_9",
+        "target": {
+          "x": 18,
+          "y": 8
+        },
+        "startedAtTick": 240,
+        "untilTick": 260,
+        "reason": "erschöpft"
+      },
+      "mood": 56.36,
+      "needs": {
+        "hunger": 63.6,
+        "energy": 37.9,
+        "social": 70.6,
+        "comfort": 64.1
+      },
+      "homeId": "b_9",
+      "workplaceId": "b_3"
+    },
+    {
+      "id": "npc_20",
+      "name": "Paul Berg",
+      "age": 62,
+      "profession": "farmer",
+      "position": {
+        "x": 23,
+        "y": 9
+      },
+      "action": {
+        "type": "forage",
+        "targetId": null,
+        "target": {
+          "x": 23,
+          "y": 9
+        },
+        "startedAtTick": 235,
+        "untilTick": 247,
+        "reason": "sammelt Beeren und Kräuter"
+      },
+      "mood": 55.66,
+      "needs": {
+        "hunger": 88.8,
+        "energy": 51.4,
+        "social": 56.6,
+        "comfort": 62.4
+      },
+      "homeId": "b_9",
+      "workplaceId": null
+    }
+  ],
+  "activeEvents": [],
+  "research": {
+    "activeTechId": "cropRotation",
+    "progress": {
+      "cropRotation": 42.28
+    },
+    "unlocked": []
+  },
+  "economy": {
+    "prices": {
+      "food": 0.93,
+      "wood": 0.72,
+      "stone": 1.12,
+      "research": 8
+    },
+    "treasury": 155.93,
+    "lastUpdatedDay": 1
+  },
+  "settlement": {
+    "population": 20,
+    "housingCapacity": 20,
+    "homeless": 0,
+    "employed": 12,
+    "unemployed": 8,
+    "averageMood": 68,
+    "foodConsumptionPerDay": 40,
+    "foodDaysLeft": 5.9,
+    "productionLastDay": {
+      "food": 47.49,
+      "wood": 16.36,
+      "stone": 13.53,
+      "research": 7.28
+    },
+    "constructionSites": 0
+  },
+  "simulation": {
+    "tick": 240,
+    "speed": 1,
+    "paused": false,
+    "tickIntervalMs": 1000,
+    "lastSavedAt": "2026-12-07T21:39:21.605Z",
+    "lastSavedTick": 240,
+    "lastOfflineReport": null
+  }
+}

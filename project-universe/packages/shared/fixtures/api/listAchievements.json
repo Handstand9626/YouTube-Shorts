@@ -1,0 +1,154 @@
+{
+  "achievements": [
+    {
+      "id": "first_quest",
+      "name": "Erste Schritte",
+      "description": "Schließe deine erste Quest ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 25,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "adventurer",
+      "unlockedAt": "2026-12-06T09:00:00.000Z"
+    },
+    {
+      "id": "quests_10",
+      "name": "Pflichtbewusst",
+      "description": "Schließe 10 Quests ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 100,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "dutiful",
+      "unlockedAt": null
+    },
+    {
+      "id": "quests_50",
+      "name": "Questlegende",
+      "description": "Schließe 50 Quests ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 300,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "questmaster",
+      "unlockedAt": null
+    },
+    {
+      "id": "level_5",
+      "name": "Aufstrebend",
+      "description": "Erreiche Level 5.",
+      "hidden": false,
+      "reward": {
+        "xp": 0,
+        "currency": 100,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "climber",
+      "unlockedAt": null
+    },
+    {
+      "id": "level_10",
+      "name": "Erfahren",
+      "description": "Erreiche Level 10.",
+      "hidden": false,
+      "reward": {
+        "xp": 0,
+        "currency": 250,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "veteran",
+      "unlockedAt": null
+    },
+    {
+      "id": "code_10h",
+      "name": "Code-Talent",
+      "description": "Programmiere insgesamt 10 Stunden.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "codesmith",
+      "unlockedAt": null
+    },
+    {
+      "id": "reader_10h",
+      "name": "Bücherwurm",
+      "description": "Lies insgesamt 10 Stunden.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "bookworm",
+      "unlockedAt": null
+    },
+    {
+      "id": "athlete_10h",
+      "name": "Sportskanone",
+      "description": "Treibe insgesamt 10 Stunden Sport.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "athlete",
+      "unlockedAt": null
+    },
+    {
+      "id": "streak_7",
+      "name": "Beständig",
+      "description": "Halte eine Serie von 7 Tagen.",
+      "hidden": false,
+      "reward": {
+        "xp": 200,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "steadfast",
+      "unlockedAt": null
+    },
+    {
+      "id": "founder",
+      "name": "Herz der Insel",
+      "description": "Schicke insgesamt 500 Ressourcen an deine Insel.",
+      "hidden": false,
+      "reward": {
+        "xp": 200,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "founder",
+      "unlockedAt": null
+    }
+  ]
+}

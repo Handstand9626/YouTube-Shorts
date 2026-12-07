@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "id": "log_11",
+      "tick": 219,
+      "kind": "building",
+      "message": "Fertiggestellt: Wohnhaus bei (18, 8).",
+      "refId": "b_9"
+    },
+    {
+      "id": "log_10",
+      "tick": 219,
+      "kind": "npc",
+      "message": "Paul Berg ist eingezogen.",
+      "refId": "npc_20"
+    },
+    {
+      "id": "log_9",
+      "tick": 219,
+      "kind": "npc",
+      "message": "Ida Fischer ist eingezogen.",
+      "refId": "npc_19"
+    },
+    {
+      "id": "log_8",
+      "tick": 219,
+      "kind": "npc",
+      "message": "Noah Rohde ist eingezogen.",
+      "refId": "npc_18"
+    },
+    {
+      "id": "log_7",
+      "tick": 219,
+      "kind": "npc",
+      "message": "Oskar Stein ist eingezogen.",
+      "refId": "npc_17"
+    },
+    {
+      "id": "log_6",
+      "tick": 180,
+      "kind": "building",
+      "message": "Baustelle eröffnet: Wohnhaus bei (18, 8).",
+      "refId": "b_9"
+    },
+    {
+      "id": "log_5",
+      "tick": 180,
+      "kind": "player",
+      "message": "Reisende Person hat 50 Forschungspunkte geschickt.",
+      "refId": null
+    },
+    {
+      "id": "log_4",
+      "tick": 180,
+      "kind": "player",
+      "message": "Reisende Person hat 25 Forschungspunkte geschickt.",
+      "refId": null
+    },
+    {
+      "id": "log_3",
+      "tick": 37,
+      "kind": "research",
+      "message": "Die Siedlung erforscht nun: Fruchtwechsel.",
+      "refId": null
+    },
+    {
+      "id": "log_2",
+      "tick": 36,
+      "kind": "player",
+      "message": "Reisende Person hat 20 Nahrung geschickt.",
+      "refId": null
+    },
+    {
+      "id": "log_1",
+      "tick": 36,
+      "kind": "player",
+      "message": "Reisende Person hat 5 Forschungspunkte geschickt.",
+      "refId": null
+    }
+  ]
+}

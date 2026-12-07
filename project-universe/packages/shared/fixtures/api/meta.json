@@ -1,0 +1,504 @@
+{
+  "version": "0.1.0",
+  "currency": {
+    "name": "Aether",
+    "symbol": "Æ"
+  },
+  "attributes": [
+    {
+      "id": "intelligence",
+      "label": "Intelligenz",
+      "description": "Problemlösen und Denkvermögen"
+    },
+    {
+      "id": "strength",
+      "label": "Stärke",
+      "description": "Körperliche Fitness"
+    },
+    {
+      "id": "creativity",
+      "label": "Kreativität",
+      "description": "Gestalten, Schreiben, Musik"
+    },
+    {
+      "id": "focus",
+      "label": "Fokus",
+      "description": "Konzentration und Disziplin"
+    },
+    {
+      "id": "communication",
+      "label": "Kommunikation",
+      "description": "Gespräche, Präsentationen, Kontakte"
+    },
+    {
+      "id": "programming",
+      "label": "Programmierung",
+      "description": "Code schreiben und Software bauen"
+    },
+    {
+      "id": "knowledge",
+      "label": "Wissen",
+      "description": "Lesen und Lernen"
+    }
+  ],
+  "activityTypes": [
+    {
+      "id": "programming",
+      "label": "Programmieren"
+    },
+    {
+      "id": "reading",
+      "label": "Lesen"
+    },
+    {
+      "id": "exercise",
+      "label": "Sport"
+    },
+    {
+      "id": "personalTask",
+      "label": "Persönliche Aufgabe"
+    },
+    {
+      "id": "learning",
+      "label": "Lernen"
+    },
+    {
+      "id": "creative",
+      "label": "Kreativ"
+    },
+    {
+      "id": "social",
+      "label": "Sozial"
+    },
+    {
+      "id": "meditation",
+      "label": "Meditation"
+    }
+  ],
+  "resources": [
+    {
+      "id": "food",
+      "label": "Nahrung"
+    },
+    {
+      "id": "wood",
+      "label": "Holz"
+    },
+    {
+      "id": "stone",
+      "label": "Stein"
+    },
+    {
+      "id": "research",
+      "label": "Forschungspunkte"
+    }
+  ],
+  "professions": [
+    {
+      "id": "farmer",
+      "label": "Bauer/Bäuerin"
+    },
+    {
+      "id": "woodcutter",
+      "label": "Holzfäller/in"
+    },
+    {
+      "id": "miner",
+      "label": "Bergmann/-frau"
+    },
+    {
+      "id": "builder",
+      "label": "Baumeister/in"
+    },
+    {
+      "id": "scholar",
+      "label": "Gelehrte/r"
+    }
+  ],
+  "biomes": [
+    {
+      "id": "deepWater",
+      "code": "~",
+      "label": "Tiefsee",
+      "walkable": false
+    },
+    {
+      "id": "water",
+      "code": "w",
+      "label": "Wasser",
+      "walkable": false
+    },
+    {
+      "id": "beach",
+      "code": "b",
+      "label": "Strand",
+      "walkable": true
+    },
+    {
+      "id": "grassland",
+      "code": "g",
+      "label": "Grasland",
+      "walkable": true
+    },
+    {
+      "id": "forest",
+      "code": "f",
+      "label": "Wald",
+      "walkable": true
+    },
+    {
+      "id": "hills",
+      "code": "h",
+      "label": "Hügel",
+      "walkable": true
+    },
+    {
+      "id": "mountain",
+      "code": "m",
+      "label": "Berg",
+      "walkable": true
+    }
+  ],
+  "buildings": [
+    {
+      "type": "house",
+      "name": "Wohnhaus",
+      "description": "Zuhause für 4 Bewohner. Erhöht Komfort und Erholung.",
+      "cost": {
+        "wood": 30,
+        "stone": 10
+      },
+      "workRequired": 40,
+      "jobs": 0,
+      "jobProfession": null,
+      "housing": 4,
+      "produces": null,
+      "baseRatePerWorkerTick": 0,
+      "allowedBiomes": [
+        "grassland",
+        "beach",
+        "forest"
+      ],
+      "nearbyBiomes": []
+    },
+    {
+      "type": "farm",
+      "name": "Farm",
+      "description": "Bauern erzeugen Nahrung. Stark abhängig von Jahreszeit und Wetter.",
+      "cost": {
+        "wood": 20,
+        "stone": 5
+      },
+      "workRequired": 30,
+      "jobs": 4,
+      "jobProfession": "farmer",
+      "housing": 0,
+      "produces": "food",
+      "baseRatePerWorkerTick": 0.15,
+      "allowedBiomes": [
+        "grassland"
+      ],
+      "nearbyBiomes": [
+        "grassland"
+      ]
+    },
+    {
+      "type": "lumberCamp",
+      "name": "Holzfällerlager",
+      "description": "Holzfäller schlagen Holz im umliegenden Wald.",
+      "cost": {
+        "wood": 10,
+        "stone": 10
+      },
+      "workRequired": 30,
+      "jobs": 3,
+      "jobProfession": "woodcutter",
+      "housing": 0,
+      "produces": "wood",
+      "baseRatePerWorkerTick": 0.11,
+      "allowedBiomes": [
+        "grassland",
+        "forest"
+      ],
+      "nearbyBiomes": [
+        "forest"
+      ]
+    },
+    {
+      "type": "quarry",
+      "name": "Steinbruch",
+      "description": "Bergleute brechen Stein aus Hügeln und Bergen.",
+      "cost": {
+        "wood": 25
+      },
+      "workRequired": 35,
+      "jobs": 3,
+      "jobProfession": "miner",
+      "housing": 0,
+      "produces": "stone",
+      "baseRatePerWorkerTick": 0.08,
+      "allowedBiomes": [
+        "grassland",
+        "hills"
+      ],
+      "nearbyBiomes": [
+        "hills",
+        "mountain"
+      ]
+    },
+    {
+      "type": "library",
+      "name": "Bibliothek",
+      "description": "Gelehrte erzeugen Forschungspunkte.",
+      "cost": {
+        "wood": 40,
+        "stone": 30
+      },
+      "workRequired": 60,
+      "jobs": 2,
+      "jobProfession": "scholar",
+      "housing": 0,
+      "produces": "research",
+      "baseRatePerWorkerTick": 0.07,
+      "allowedBiomes": [
+        "grassland",
+        "beach"
+      ],
+      "nearbyBiomes": []
+    }
+  ],
+  "techs": [
+    {
+      "id": "cropRotation",
+      "name": "Fruchtwechsel",
+      "description": "Farmen produzieren 20 % mehr Nahrung.",
+      "cost": 60,
+      "requires": []
+    },
+    {
+      "id": "betterTools",
+      "name": "Bessere Werkzeuge",
+      "description": "Holzfällerlager und Steinbrüche produzieren 20 % mehr.",
+      "cost": 80,
+      "requires": []
+    },
+    {
+      "id": "masonry",
+      "name": "Steinmetzkunst",
+      "description": "Baustellen kommen 25 % schneller voran.",
+      "cost": 100,
+      "requires": []
+    },
+    {
+      "id": "writing",
+      "name": "Schrift",
+      "description": "Bibliotheken erzeugen 25 % mehr Forschung.",
+      "cost": 120,
+      "requires": []
+    },
+    {
+      "id": "granary",
+      "name": "Kornspeicher",
+      "description": "Im Winter liefern Farmen 40 % statt 25 % ihres Ertrags.",
+      "cost": 150,
+      "requires": [
+        "cropRotation"
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_quest",
+      "name": "Erste Schritte",
+      "description": "Schließe deine erste Quest ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 25,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "adventurer"
+    },
+    {
+      "id": "quests_10",
+      "name": "Pflichtbewusst",
+      "description": "Schließe 10 Quests ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 100,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "dutiful"
+    },
+    {
+      "id": "quests_50",
+      "name": "Questlegende",
+      "description": "Schließe 50 Quests ab.",
+      "hidden": false,
+      "reward": {
+        "xp": 300,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "questmaster"
+    },
+    {
+      "id": "level_5",
+      "name": "Aufstrebend",
+      "description": "Erreiche Level 5.",
+      "hidden": false,
+      "reward": {
+        "xp": 0,
+        "currency": 100,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "climber"
+    },
+    {
+      "id": "level_10",
+      "name": "Erfahren",
+      "description": "Erreiche Level 10.",
+      "hidden": false,
+      "reward": {
+        "xp": 0,
+        "currency": 250,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "veteran"
+    },
+    {
+      "id": "code_10h",
+      "name": "Code-Talent",
+      "description": "Programmiere insgesamt 10 Stunden.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "codesmith"
+    },
+    {
+      "id": "reader_10h",
+      "name": "Bücherwurm",
+      "description": "Lies insgesamt 10 Stunden.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "bookworm"
+    },
+    {
+      "id": "athlete_10h",
+      "name": "Sportskanone",
+      "description": "Treibe insgesamt 10 Stunden Sport.",
+      "hidden": false,
+      "reward": {
+        "xp": 150,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "athlete"
+    },
+    {
+      "id": "streak_7",
+      "name": "Beständig",
+      "description": "Halte eine Serie von 7 Tagen.",
+      "hidden": false,
+      "reward": {
+        "xp": 200,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "steadfast"
+    },
+    {
+      "id": "founder",
+      "name": "Herz der Insel",
+      "description": "Schicke insgesamt 500 Ressourcen an deine Insel.",
+      "hidden": false,
+      "reward": {
+        "xp": 200,
+        "currency": 0,
+        "attributes": {},
+        "resources": {},
+        "items": []
+      },
+      "titleId": "founder"
+    }
+  ],
+  "time": {
+    "minutesPerTick": 10,
+    "ticksPerHour": 6,
+    "ticksPerDay": 144,
+    "daysPerSeason": 7,
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ]
+  },
+  "simSpeeds": [
+    0,
+    1,
+    2,
+    5,
+    10
+  ],
+  "permissionScopes": [
+    {
+      "id": "player.read",
+      "description": "Spielerprofil und Fortschritt lesen"
+    },
+    {
+      "id": "world.read",
+      "description": "Zustand der virtuellen Welt lesen"
+    },
+    {
+      "id": "quests.write",
+      "description": "Quests anlegen und vorschlagen"
+    },
+    {
+      "id": "memory.write",
+      "description": "Erinnerungen über dich speichern"
+    },
+    {
+      "id": "ai.local",
+      "description": "Lokale KI-Modelle (Ollama) verwenden"
+    },
+    {
+      "id": "ai.remote",
+      "description": "Cloud-KI verwenden (kann Kosten verursachen)"
+    },
+    {
+      "id": "external.web",
+      "description": "Webseiten abrufen"
+    },
+    {
+      "id": "external.notifications",
+      "description": "Benachrichtigungen außerhalb der App senden"
+    }
+  ]
+}

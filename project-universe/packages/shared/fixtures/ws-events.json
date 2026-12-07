@@ -1,0 +1,655 @@
+[
+  {
+    "type": "world.log",
+    "ts": "2026-12-07T21:39:21.554Z",
+    "payload": {
+      "id": "log_1",
+      "tick": 36,
+      "kind": "player",
+      "message": "Reisende Person hat 5 Forschungspunkte geschickt.",
+      "refId": null
+    }
+  },
+  {
+    "type": "world.event",
+    "ts": "2026-12-07T21:39:21.555Z",
+    "payload": {
+      "phase": "started",
+      "event": {
+        "id": "ev_1",
+        "type": "playerGift",
+        "title": "Geschenk aus der echten Welt",
+        "description": "Reisende Person schickt 5 Forschungspunkte.",
+        "startedAtTick": 36,
+        "endsAtTick": 42
+      }
+    }
+  },
+  {
+    "type": "world.tick",
+    "ts": "2026-12-07T21:39:21.556Z",
+    "payload": {
+      "time": {
+        "tick": 36,
+        "day": 0,
+        "year": 1,
+        "season": "spring",
+        "dayOfSeason": 1,
+        "hour": 6,
+        "minute": 0,
+        "daylight": 0.195,
+        "isNight": false
+      },
+      "resources": {
+        "food": 220,
+        "wood": 80,
+        "stone": 40,
+        "research": 5
+      },
+      "weather": {
+        "current": "sunny",
+        "temperature": 14,
+        "sinceTick": 36,
+        "nextChangeTick": 72
+      },
+      "npcs": [
+        {
+          "id": "npc_1",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_2",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_3",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_4",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_5",
+          "position": {
+            "x": 21,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_6",
+          "position": {
+            "x": 21,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_7",
+          "position": {
+            "x": 21,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_8",
+          "position": {
+            "x": 21,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_9",
+          "position": {
+            "x": 23,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_10",
+          "position": {
+            "x": 23,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_11",
+          "position": {
+            "x": 23,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_12",
+          "position": {
+            "x": 23,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_13",
+          "position": {
+            "x": 25,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_14",
+          "position": {
+            "x": 25,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_15",
+          "position": {
+            "x": 25,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_16",
+          "position": {
+            "x": 25,
+            "y": 25
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_17",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_18",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_19",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        },
+        {
+          "id": "npc_20",
+          "position": {
+            "x": 23,
+            "y": 23
+          },
+          "action": "idle",
+          "moving": false,
+          "mood": 63
+        }
+      ],
+      "buildingsChanged": []
+    }
+  },
+  {
+    "type": "player.updated",
+    "ts": "2026-12-07T21:39:21.558Z",
+    "payload": {
+      "id": "local",
+      "name": "Reisende Person",
+      "totalXp": 75,
+      "level": 1,
+      "currency": 5,
+      "attributes": {
+        "intelligence": {
+          "xp": 0,
+          "level": 1
+        },
+        "strength": {
+          "xp": 0,
+          "level": 1
+        },
+        "creativity": {
+          "xp": 0,
+          "level": 1
+        },
+        "focus": {
+          "xp": 0,
+          "level": 1
+        },
+        "communication": {
+          "xp": 0,
+          "level": 1
+        },
+        "programming": {
+          "xp": 0,
+          "level": 1
+        },
+        "knowledge": {
+          "xp": 10,
+          "level": 1
+        }
+      },
+      "unlockedTitles": [
+        "adventurer"
+      ],
+      "activeTitle": "adventurer",
+      "inventory": [],
+      "achievements": [
+        {
+          "id": "first_quest",
+          "unlockedAt": "2026-12-06T09:00:00.000Z"
+        }
+      ],
+      "stats": {
+        "questsCompleted": 1,
+        "activitiesLogged": 0,
+        "minutesByActivity": {},
+        "totalXpEarned": 75,
+        "currencyEarned": 5,
+        "resourcesContributed": {
+          "food": 0,
+          "wood": 0,
+          "stone": 0,
+          "research": 5
+        },
+        "streak": {
+          "current": 1,
+          "best": 1,
+          "lastActiveDay": "2026-12-06"
+        }
+      },
+      "pause": {
+        "active": false,
+        "since": null,
+        "until": null,
+        "reason": null,
+        "history": []
+      },
+      "settings": {
+        "timezone": "Europe/Berlin",
+        "language": "de"
+      },
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-06T09:00:00.000Z",
+      "version": 2,
+      "levelProgress": {
+        "level": 1,
+        "totalXp": 75,
+        "xpIntoLevel": 75,
+        "xpForNextLevel": 100,
+        "progress": 0.75
+      },
+      "titles": [
+        {
+          "id": "adventurer",
+          "name": "Abenteuerherz",
+          "description": "Erste Quest abgeschlossen."
+        }
+      ]
+    }
+  },
+  {
+    "type": "achievement.unlocked",
+    "ts": "2026-12-07T21:39:21.561Z",
+    "payload": {
+      "achievement": {
+        "id": "first_quest",
+        "name": "Erste Schritte",
+        "description": "Schließe deine erste Quest ab.",
+        "hidden": false,
+        "reward": {
+          "xp": 25,
+          "currency": 0,
+          "attributes": {},
+          "resources": {},
+          "items": []
+        },
+        "titleId": "adventurer"
+      }
+    }
+  },
+  {
+    "type": "notification",
+    "ts": "2026-12-07T21:39:21.561Z",
+    "payload": {
+      "level": "success",
+      "title": "Quest erledigt: 20 Minuten lesen",
+      "message": "+75 XP, +5 Æ"
+    }
+  },
+  {
+    "type": "quest.completed",
+    "ts": "2026-12-07T21:39:21.561Z",
+    "payload": {
+      "quest": {
+        "id": "q_daily_read",
+        "title": "20 Minuten lesen",
+        "description": "Ein Buch, ein Paper oder eine gute Doku.",
+        "recurrence": "daily",
+        "origin": "system",
+        "category": "reading",
+        "difficulty": "easy",
+        "reward": {
+          "xp": 50,
+          "currency": 5,
+          "attributes": {
+            "knowledge": 10
+          },
+          "resources": {
+            "research": 5
+          },
+          "items": []
+        },
+        "status": "active",
+        "createdAt": "2026-12-07T18:00:00.000Z",
+        "updatedAt": "2026-12-07T18:00:00.000Z",
+        "expiresAt": null,
+        "periodKey": "D:2026-12-06",
+        "completedThisPeriod": true,
+        "lastCompletedAt": "2026-12-06T09:00:00.000Z",
+        "available": false
+      },
+      "completion": {
+        "id": "qc_6fbe5deae5d74ef98990",
+        "questId": "q_daily_read",
+        "playerId": "local",
+        "periodKey": "D:2026-12-06",
+        "idempotencyKey": "mock-day1-read",
+        "reward": {
+          "xp": 50,
+          "currency": 5,
+          "attributes": {
+            "knowledge": 10
+          },
+          "resources": {
+            "research": 5
+          },
+          "items": []
+        },
+        "completedAt": "2026-12-06T09:00:00.000Z"
+      },
+      "outcome": {
+        "granted": {
+          "xp": 75,
+          "currency": 5,
+          "attributes": {
+            "knowledge": 10
+          },
+          "resources": {
+            "research": 5
+          },
+          "items": []
+        },
+        "levelBefore": 1,
+        "levelAfter": 1,
+        "attributeLevelUps": [],
+        "achievementsUnlocked": [
+          {
+            "id": "first_quest",
+            "name": "Erste Schritte",
+            "description": "Schließe deine erste Quest ab.",
+            "hidden": false,
+            "reward": {
+              "xp": 25,
+              "currency": 0,
+              "attributes": {},
+              "resources": {},
+              "items": []
+            },
+            "titleId": "adventurer"
+          }
+        ],
+        "worldGrant": {
+          "seq": 1,
+          "resources": {
+            "research": 5
+          }
+        },
+        "player": {
+          "id": "local",
+          "name": "Reisende Person",
+          "totalXp": 75,
+          "level": 1,
+          "currency": 5,
+          "attributes": {
+            "intelligence": {
+              "xp": 0,
+              "level": 1
+            },
+            "strength": {
+              "xp": 0,
+              "level": 1
+            },
+            "creativity": {
+              "xp": 0,
+              "level": 1
+            },
+            "focus": {
+              "xp": 0,
+              "level": 1
+            },
+            "communication": {
+              "xp": 0,
+              "level": 1
+            },
+            "programming": {
+              "xp": 0,
+              "level": 1
+            },
+            "knowledge": {
+              "xp": 10,
+              "level": 1
+            }
+          },
+          "unlockedTitles": [
+            "adventurer"
+          ],
+          "activeTitle": "adventurer",
+          "inventory": [],
+          "achievements": [
+            {
+              "id": "first_quest",
+              "unlockedAt": "2026-12-06T09:00:00.000Z"
+            }
+          ],
+          "stats": {
+            "questsCompleted": 1,
+            "activitiesLogged": 0,
+            "minutesByActivity": {},
+            "totalXpEarned": 75,
+            "currencyEarned": 5,
+            "resourcesContributed": {
+              "food": 0,
+              "wood": 0,
+              "stone": 0,
+              "research": 5
+            },
+            "streak": {
+              "current": 1,
+              "best": 1,
+              "lastActiveDay": "2026-12-06"
+            }
+          },
+          "pause": {
+            "active": false,
+            "since": null,
+            "until": null,
+            "reason": null,
+            "history": []
+          },
+          "settings": {
+            "timezone": "Europe/Berlin",
+            "language": "de"
+          },
+          "createdAt": "2026-12-07T18:00:00.000Z",
+          "updatedAt": "2026-12-06T09:00:00.000Z",
+          "version": 2,
+          "levelProgress": {
+            "level": 1,
+            "totalXp": 75,
+            "xpIntoLevel": 75,
+            "xpForNextLevel": 100,
+            "progress": 0.75
+          },
+          "titles": [
+            {
+              "id": "adventurer",
+              "name": "Abenteuerherz",
+              "description": "Erste Quest abgeschlossen."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "type": "simulation.state",
+    "ts": "2026-12-07T21:39:21.583Z",
+    "payload": {
+      "tick": 180,
+      "speed": 1,
+      "paused": false,
+      "tickIntervalMs": 1000,
+      "lastSavedAt": "2026-12-07T21:39:21.583Z",
+      "lastSavedTick": 180,
+      "lastOfflineReport": null
+    }
+  },
+  {
+    "type": "nexus.message",
+    "ts": "2026-12-07T21:39:21.592Z",
+    "payload": {
+      "id": "msg_75808f0a43e04a76b19f",
+      "role": "user",
+      "content": "Merke dir, dass ich morgens am besten lerne",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "intent": "remember",
+      "provider": null,
+      "actions": []
+    }
+  },
+  {
+    "type": "building.updated",
+    "ts": "2026-12-07T21:39:21.598Z",
+    "payload": {
+      "change": "placed",
+      "building": {
+        "id": "b_9",
+        "type": "house",
+        "x": 18,
+        "y": 8,
+        "status": "construction",
+        "progress": 0,
+        "workRequired": 40,
+        "workerIds": [],
+        "residentIds": [],
+        "efficiency": 1,
+        "createdAtTick": 180,
+        "completedAtTick": null
+      }
+    }
+  },
+  {
+    "type": "quest.updated",
+    "ts": "2026-12-07T21:39:21.607Z",
+    "payload": {
+      "change": "created",
+      "quest": {
+        "id": "q_637bc7992aa74bd88c83",
+        "title": "Gitarre üben",
+        "description": "",
+        "recurrence": "daily",
+        "origin": "custom",
+        "category": "creative",
+        "difficulty": "easy",
+        "reward": {
+          "xp": 25,
+          "currency": 2,
+          "attributes": {
+            "creativity": 5
+          },
+          "resources": {
+            "wood": 5,
+            "stone": 2
+          },
+          "items": []
+        },
+        "status": "active",
+        "createdAt": "2026-12-07T18:00:00.000Z",
+        "updatedAt": "2026-12-07T18:00:00.000Z",
+        "expiresAt": null,
+        "periodKey": "D:2026-12-07",
+        "completedThisPeriod": false,
+        "lastCompletedAt": null,
+        "available": true
+      }
+    }
+  }
+]

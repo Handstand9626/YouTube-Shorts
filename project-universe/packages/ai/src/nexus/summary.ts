@@ -110,7 +110,7 @@ export function buildDailySummary(input: DailySummaryInput): DailySummary {
   if (activitySummary.length > 0) {
     details.push(
       `Aktivitäten: ${listJoin(
-        activitySummary.map((a) => `${ACTIVITY_LABELS[a.type]} ${a.minutes > 0 ? `${a.minutes} Min.` : `${a.count}×`}`),
+        activitySummary.map((a) => `${ACTIVITY_LABELS[a.type]} ${a.minutes > 0 ? `${a.minutes} Minuten` : `${a.count}×`}`),
       )}.`,
     );
   }

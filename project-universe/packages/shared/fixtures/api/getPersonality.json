@@ -1,0 +1,9 @@
+{
+  "name": "Nexus",
+  "tone": "friendly",
+  "verbosity": "normal",
+  "humor": 0.3,
+  "encouragement": 0.7,
+  "useEmoji": false,
+  "language": "de"
+}

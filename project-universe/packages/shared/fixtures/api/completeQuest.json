@@ -1,0 +1,180 @@
+{
+  "quest": {
+    "id": "q_daily_code",
+    "title": "30 Minuten programmieren",
+    "description": "Arbeite fokussiert an einem Projekt.",
+    "recurrence": "daily",
+    "origin": "system",
+    "category": "programming",
+    "difficulty": "normal",
+    "reward": {
+      "xp": 100,
+      "currency": 10,
+      "attributes": {
+        "programming": 20,
+        "focus": 5
+      },
+      "resources": {
+        "research": 25
+      },
+      "items": []
+    },
+    "status": "active",
+    "createdAt": "2026-12-07T18:00:00.000Z",
+    "updatedAt": "2026-12-07T18:00:00.000Z",
+    "expiresAt": null,
+    "periodKey": "D:2026-12-07",
+    "completedThisPeriod": true,
+    "lastCompletedAt": "2026-12-07T18:00:00.000Z",
+    "available": false
+  },
+  "completion": {
+    "id": "qc_9ec8046b5b0140f08ed7",
+    "questId": "q_daily_code",
+    "playerId": "local",
+    "periodKey": "D:2026-12-07",
+    "idempotencyKey": "mock-day2-code",
+    "reward": {
+      "xp": 100,
+      "currency": 10,
+      "attributes": {
+        "programming": 20,
+        "focus": 5
+      },
+      "resources": {
+        "research": 25
+      },
+      "items": []
+    },
+    "completedAt": "2026-12-07T18:00:00.000Z"
+  },
+  "outcome": {
+    "granted": {
+      "xp": 100,
+      "currency": 10,
+      "attributes": {
+        "programming": 20,
+        "focus": 5
+      },
+      "resources": {
+        "research": 25
+      },
+      "items": []
+    },
+    "levelBefore": 2,
+    "levelAfter": 2,
+    "attributeLevelUps": [],
+    "achievementsUnlocked": [],
+    "worldGrant": {
+      "seq": 3,
+      "resources": {
+        "research": 25
+      }
+    },
+    "player": {
+      "id": "local",
+      "name": "Reisende Person",
+      "totalXp": 255,
+      "level": 2,
+      "currency": 123,
+      "attributes": {
+        "intelligence": {
+          "xp": 0,
+          "level": 1
+        },
+        "strength": {
+          "xp": 20,
+          "level": 1
+        },
+        "creativity": {
+          "xp": 0,
+          "level": 1
+        },
+        "focus": {
+          "xp": 5,
+          "level": 1
+        },
+        "communication": {
+          "xp": 0,
+          "level": 1
+        },
+        "programming": {
+          "xp": 20,
+          "level": 1
+        },
+        "knowledge": {
+          "xp": 10,
+          "level": 1
+        }
+      },
+      "unlockedTitles": [
+        "adventurer"
+      ],
+      "activeTitle": "adventurer",
+      "inventory": [
+        {
+          "itemId": "supply_crate",
+          "name": "Versorgungskiste",
+          "description": "Schickt 30 Nahrung, 20 Holz und 20 Stein auf die Insel.",
+          "quantity": 1,
+          "consumable": true
+        }
+      ],
+      "achievements": [
+        {
+          "id": "first_quest",
+          "unlockedAt": "2026-12-06T09:00:00.000Z"
+        }
+      ],
+      "stats": {
+        "questsCompleted": 2,
+        "activitiesLogged": 1,
+        "minutesByActivity": {
+          "exercise": 30
+        },
+        "totalXpEarned": 255,
+        "currencyEarned": 123,
+        "resourcesContributed": {
+          "food": 20,
+          "wood": 0,
+          "stone": 0,
+          "research": 30
+        },
+        "streak": {
+          "current": 2,
+          "best": 2,
+          "lastActiveDay": "2026-12-07"
+        }
+      },
+      "pause": {
+        "active": false,
+        "since": null,
+        "until": null,
+        "reason": null,
+        "history": []
+      },
+      "settings": {
+        "timezone": "Europe/Berlin",
+        "language": "de"
+      },
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "version": 4,
+      "levelProgress": {
+        "level": 2,
+        "totalXp": 255,
+        "xpIntoLevel": 155,
+        "xpForNextLevel": 282,
+        "progress": 0.55
+      },
+      "titles": [
+        {
+          "id": "adventurer",
+          "name": "Abenteuerherz",
+          "description": "Erste Quest abgeschlossen."
+        }
+      ]
+    }
+  },
+  "replayed": false
+}

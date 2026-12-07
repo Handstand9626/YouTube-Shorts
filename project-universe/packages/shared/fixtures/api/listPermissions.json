@@ -1,0 +1,44 @@
+{
+  "permissions": [
+    {
+      "scope": "player.read",
+      "level": "allow",
+      "description": "Spielerprofil und Fortschritt lesen"
+    },
+    {
+      "scope": "world.read",
+      "level": "allow",
+      "description": "Zustand der virtuellen Welt lesen"
+    },
+    {
+      "scope": "quests.write",
+      "level": "allow",
+      "description": "Quests anlegen und vorschlagen"
+    },
+    {
+      "scope": "memory.write",
+      "level": "allow",
+      "description": "Erinnerungen über dich speichern"
+    },
+    {
+      "scope": "ai.local",
+      "level": "allow",
+      "description": "Lokale KI-Modelle (Ollama) verwenden"
+    },
+    {
+      "scope": "ai.remote",
+      "level": "deny",
+      "description": "Cloud-KI verwenden (kann Kosten verursachen)"
+    },
+    {
+      "scope": "external.web",
+      "level": "ask",
+      "description": "Webseiten abrufen"
+    },
+    {
+      "scope": "external.notifications",
+      "level": "ask",
+      "description": "Benachrichtigungen außerhalb der App senden"
+    }
+  ]
+}

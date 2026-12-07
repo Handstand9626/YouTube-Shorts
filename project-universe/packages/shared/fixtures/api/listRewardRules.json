@@ -1,0 +1,158 @@
+{
+  "rules": [
+    {
+      "activityType": "programming",
+      "label": "Programmieren",
+      "unit": "minutes",
+      "unitSize": 30,
+      "reward": {
+        "xp": 100,
+        "currency": 10,
+        "attributes": {
+          "programming": 20,
+          "focus": 5
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "reading",
+      "label": "Lesen",
+      "unit": "minutes",
+      "unitSize": 20,
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 5
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "personalTask",
+      "label": "Persönliche Aufgabe",
+      "unit": "count",
+      "unitSize": 1,
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "focus": 5
+        },
+        "resources": {
+          "wood": 10,
+          "stone": 10
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "exercise",
+      "label": "Sport",
+      "unit": "minutes",
+      "unitSize": 30,
+      "reward": {
+        "xp": 80,
+        "currency": 8,
+        "attributes": {
+          "strength": 20
+        },
+        "resources": {
+          "food": 20
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "learning",
+      "label": "Lernen",
+      "unit": "minutes",
+      "unitSize": 30,
+      "reward": {
+        "xp": 80,
+        "currency": 8,
+        "attributes": {
+          "intelligence": 15,
+          "knowledge": 5
+        },
+        "resources": {
+          "research": 15
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "creative",
+      "label": "Kreativ",
+      "unit": "minutes",
+      "unitSize": 30,
+      "reward": {
+        "xp": 70,
+        "currency": 7,
+        "attributes": {
+          "creativity": 20
+        },
+        "resources": {
+          "wood": 5,
+          "stone": 5
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "social",
+      "label": "Sozial",
+      "unit": "minutes",
+      "unitSize": 30,
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "communication": 15
+        },
+        "resources": {
+          "food": 10
+        },
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    },
+    {
+      "activityType": "meditation",
+      "label": "Meditation",
+      "unit": "minutes",
+      "unitSize": 15,
+      "reward": {
+        "xp": 30,
+        "currency": 3,
+        "attributes": {
+          "focus": 10
+        },
+        "resources": {},
+        "items": []
+      },
+      "dailyUnitCap": null,
+      "enabled": true
+    }
+  ]
+}

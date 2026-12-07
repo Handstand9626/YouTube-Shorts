@@ -1,0 +1,105 @@
+{
+  "id": "local",
+  "name": "Reisende Person",
+  "totalXp": 455,
+  "level": 3,
+  "currency": 293,
+  "attributes": {
+    "intelligence": {
+      "xp": 0,
+      "level": 1
+    },
+    "strength": {
+      "xp": 20,
+      "level": 1
+    },
+    "creativity": {
+      "xp": 0,
+      "level": 1
+    },
+    "focus": {
+      "xp": 15,
+      "level": 1
+    },
+    "communication": {
+      "xp": 0,
+      "level": 1
+    },
+    "programming": {
+      "xp": 60,
+      "level": 2
+    },
+    "knowledge": {
+      "xp": 10,
+      "level": 1
+    }
+  },
+  "unlockedTitles": [
+    "adventurer"
+  ],
+  "activeTitle": "adventurer",
+  "inventory": [
+    {
+      "itemId": "supply_crate",
+      "name": "Versorgungskiste",
+      "description": "Schickt 30 Nahrung, 20 Holz und 20 Stein auf die Insel.",
+      "quantity": 2,
+      "consumable": true
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first_quest",
+      "unlockedAt": "2026-12-06T09:00:00.000Z"
+    }
+  ],
+  "stats": {
+    "questsCompleted": 2,
+    "activitiesLogged": 2,
+    "minutesByActivity": {
+      "exercise": 30,
+      "programming": 60
+    },
+    "totalXpEarned": 455,
+    "currencyEarned": 293,
+    "resourcesContributed": {
+      "food": 20,
+      "wood": 0,
+      "stone": 0,
+      "research": 80
+    },
+    "streak": {
+      "current": 2,
+      "best": 2,
+      "lastActiveDay": "2026-12-07"
+    }
+  },
+  "pause": {
+    "active": false,
+    "since": null,
+    "until": null,
+    "reason": null,
+    "history": []
+  },
+  "settings": {
+    "timezone": "Europe/Berlin",
+    "language": "de"
+  },
+  "createdAt": "2026-12-07T18:00:00.000Z",
+  "updatedAt": "2026-12-07T18:00:00.000Z",
+  "version": 5,
+  "levelProgress": {
+    "level": 3,
+    "totalXp": 455,
+    "xpIntoLevel": 73,
+    "xpForNextLevel": 519,
+    "progress": 0.141
+  },
+  "titles": [
+    {
+      "id": "adventurer",
+      "name": "Abenteuerherz",
+      "description": "Erste Quest abgeschlossen."
+    }
+  ]
+}

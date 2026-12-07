@@ -29,6 +29,7 @@ export function npcThoughtRules(npc: Npc, world: Pick<WorldState, "tick" | "weat
   const [lowestNeed, lowestValue] = needs.sort((a, b) => a[1] - b[1])[0]!;
   if (lowestValue < 25) return rng.pick(NEED_THOUGHTS[lowestNeed]);
 
+  if (npc.action.type === "sleep") return rng.pick(ACTION_THOUGHTS.sleep);
   const parts: string[] = [rng.pick(ACTION_THOUGHTS[npc.action.type])];
   if (world.weather.current === "storm" || world.weather.current === "rain") {
     parts.push(`Bei diesem Wetter (${WEATHER_LABELS[world.weather.current]}) bleibe ich lieber nah am Haus.`);

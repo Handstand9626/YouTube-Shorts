@@ -1,0 +1,58 @@
+{
+  "messages": [
+    {
+      "id": "msg_75808f0a43e04a76b19f",
+      "role": "user",
+      "content": "Merke dir, dass ich morgens am besten lerne",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "intent": "remember",
+      "provider": null,
+      "actions": []
+    },
+    {
+      "id": "msg_596319d452d445f29eee",
+      "role": "assistant",
+      "content": "Gemerkt (Notiz): „Ich lerne morgens am besten“",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "intent": "remember",
+      "provider": "rules",
+      "actions": [
+        {
+          "type": "memoryStored",
+          "label": "Gemerkt",
+          "payload": {
+            "content": "Ich lerne morgens am besten",
+            "kind": "note",
+            "memoryId": "mem_37d1820427914b0ea63c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_5bc368c5dd464a279455",
+      "role": "user",
+      "content": "Wie geht es der Insel?",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "intent": "world_status",
+      "provider": null,
+      "actions": []
+    },
+    {
+      "id": "msg_5d605227d45447d7aaeb",
+      "role": "assistant",
+      "content": "Aurora hat 20 Bewohner, die Stimmung ist zufrieden (68 %). Es ist Tag 2 im Frühling, Jahr 1.\nVorräte: 236 Nahrung, 84 Holz, 58 Stein, 52 Forschungspunkte.\nDie Nahrung reicht für etwa 5,9 Tage.\nAlle haben ein Dach über dem Kopf.",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "intent": "world_status",
+      "provider": "rules",
+      "actions": [
+        {
+          "type": "navigate",
+          "label": "Zur Welt",
+          "payload": {
+            "route": "/world"
+          }
+        }
+      ]
+    }
+  ]
+}

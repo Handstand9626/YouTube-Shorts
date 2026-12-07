@@ -1,0 +1,171 @@
+{
+  "buildings": [
+    {
+      "id": "b_1",
+      "type": "house",
+      "x": 23,
+      "y": 23,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_1",
+        "npc_2",
+        "npc_3",
+        "npc_4"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_2",
+      "type": "farm",
+      "x": 21,
+      "y": 21,
+      "status": "active",
+      "progress": 30,
+      "workRequired": 30,
+      "workerIds": [
+        "npc_2",
+        "npc_7",
+        "npc_17",
+        "npc_1"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_3",
+      "type": "lumberCamp",
+      "x": 25,
+      "y": 23,
+      "status": "active",
+      "progress": 30,
+      "workRequired": 30,
+      "workerIds": [
+        "npc_19",
+        "npc_16",
+        "npc_5"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_4",
+      "type": "quarry",
+      "x": 28,
+      "y": 18,
+      "status": "active",
+      "progress": 35,
+      "workRequired": 35,
+      "workerIds": [
+        "npc_10",
+        "npc_3",
+        "npc_12"
+      ],
+      "residentIds": [],
+      "efficiency": 1.25,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_5",
+      "type": "library",
+      "x": 21,
+      "y": 23,
+      "status": "active",
+      "progress": 60,
+      "workRequired": 60,
+      "workerIds": [
+        "npc_9",
+        "npc_8"
+      ],
+      "residentIds": [],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_6",
+      "type": "house",
+      "x": 21,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_5",
+        "npc_6",
+        "npc_7",
+        "npc_8"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_7",
+      "type": "house",
+      "x": 23,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_9",
+        "npc_10",
+        "npc_11",
+        "npc_12"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_8",
+      "type": "house",
+      "x": 25,
+      "y": 25,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_13",
+        "npc_14",
+        "npc_15",
+        "npc_16"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 36,
+      "completedAtTick": 36
+    },
+    {
+      "id": "b_9",
+      "type": "house",
+      "x": 18,
+      "y": 8,
+      "status": "active",
+      "progress": 40,
+      "workRequired": 40,
+      "workerIds": [],
+      "residentIds": [
+        "npc_17",
+        "npc_18",
+        "npc_19",
+        "npc_20"
+      ],
+      "efficiency": 1,
+      "createdAtTick": 180,
+      "completedAtTick": 219
+    }
+  ]
+}

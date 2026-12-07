@@ -1,0 +1,32 @@
+{
+  "active": "rules",
+  "providers": [
+    {
+      "id": "rules",
+      "label": "Regelbasiert (eingebaut)",
+      "enabled": true,
+      "available": true,
+      "local": true,
+      "costs": "free",
+      "model": null
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama (lokal)",
+      "enabled": true,
+      "available": false,
+      "local": true,
+      "costs": "free",
+      "model": "llama3.2"
+    },
+    {
+      "id": "openai",
+      "label": "OpenAI-kompatibel (Cloud)",
+      "enabled": false,
+      "available": null,
+      "local": false,
+      "costs": "paid",
+      "model": "gpt-4o-mini"
+    }
+  ]
+}

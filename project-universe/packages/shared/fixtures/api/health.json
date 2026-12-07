@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "version": "0.1.0",
+  "uptimeSeconds": 0,
+  "storage": "memory",
+  "simulation": {
+    "running": false,
+    "tick": 240
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "dayKey": "2026-12-07",
+  "generatedAt": "2026-12-07T18:00:00.000Z",
+  "xpGained": 300,
+  "currencyGained": 30,
+  "questsCompleted": [
+    {
+      "questId": "q_daily_code",
+      "title": "30 Minuten programmieren"
+    }
+  ],
+  "activities": [
+    {
+      "type": "programming",
+      "minutes": 60,
+      "count": 0
+    }
+  ],
+  "attributeGains": {
+    "programming": 60,
+    "focus": 15
+  },
+  "resourcesContributed": {
+    "research": 75
+  },
+  "streak": {
+    "current": 2,
+    "best": 2,
+    "lastActiveDay": "2026-12-07"
+  },
+  "levelProgress": {
+    "level": 3,
+    "totalXp": 455,
+    "xpIntoLevel": 73,
+    "xpForNextLevel": 519,
+    "progress": 0.141
+  },
+  "world": {
+    "time": {
+      "tick": 240,
+      "day": 1,
+      "year": 1,
+      "season": "spring",
+      "dayOfSeason": 2,
+      "hour": 16,
+      "minute": 0,
+      "daylight": 0.831,
+      "isNight": false
+    },
+    "settlement": {
+      "population": 20,
+      "housingCapacity": 20,
+      "homeless": 0,
+      "employed": 12,
+      "unemployed": 8,
+      "averageMood": 68,
+      "foodConsumptionPerDay": 40,
+      "foodDaysLeft": 5.9,
+      "productionLastDay": {
+        "food": 47.49,
+        "wood": 16.36,
+        "stone": 13.53,
+        "research": 7.28
+      },
+      "constructionSites": 0
+    },
+    "highlights": [
+      "Die Siedlung erforscht nun: Fruchtwechsel.",
+      "Baustelle eröffnet: Wohnhaus bei (18, 8).",
+      "Fertiggestellt: Wohnhaus bei (18, 8)."
+    ]
+  },
+  "suggestions": [
+    {
+      "title": "Ein echtes Gespräch führen",
+      "description": "Mit jemandem, den du länger nicht gesprochen hast.",
+      "category": "social",
+      "recurrence": "once",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "communication": 5
+        },
+        "resources": {
+          "food": 7
+        },
+        "items": []
+      },
+      "reason": "Kommunikation ist dein schwächstes Attribut (Stufe 1).",
+      "expiresAt": "2026-12-07T22:59:59.000Z"
+    },
+    {
+      "title": "Einen langen Artikel lesen",
+      "description": "Lies einen Artikel zu Ende und notiere eine Erkenntnis.",
+      "category": "reading",
+      "recurrence": "once",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "reason": "Die Bibliothek erforscht „Fruchtwechsel“ (42/60) – dein Lernen beschleunigt die Forschung.",
+      "expiresAt": "2026-12-07T22:59:59.000Z"
+    }
+  ],
+  "text": "Dein Tag bisher: 300 XP aus 1 Quest und 1 Aktivität (60 Minuten).\nErledigt: „30 Minuten programmieren“.\nAktivitäten: Programmieren 60 Minuten.\nAttribute: +60 Programmierung und +15 Fokus.\nVorschlag: „Ein echtes Gespräch führen“ – Kommunikation ist dein schwächstes Attribut (Stufe 1).\nJeder kleine Schritt zählt."
+}

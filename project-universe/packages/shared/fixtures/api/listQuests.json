@@ -1,0 +1,232 @@
+{
+  "quests": [
+    {
+      "id": "q_637bc7992aa74bd88c83",
+      "title": "Gitarre üben",
+      "description": "",
+      "recurrence": "daily",
+      "origin": "custom",
+      "category": "creative",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "creativity": 5
+        },
+        "resources": {
+          "wood": 5,
+          "stone": 2
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "D:2026-12-07",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_b04a95d7f66f4c6896cb",
+      "title": "Einer Person eine nette Nachricht schreiben",
+      "description": "Ein ehrliches Dankeschön oder ein kurzes Hallo.",
+      "recurrence": "once",
+      "origin": "generated",
+      "category": "social",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "communication": 5
+        },
+        "resources": {
+          "food": 7
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": "2026-12-07T22:59:59.000Z",
+      "periodKey": "ONCE",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_bca9f920cef74bf2bc37",
+      "title": "15 Seiten lesen",
+      "description": "Sachbuch, Roman oder Fachartikel – Hauptsache bewusst gelesen.",
+      "recurrence": "once",
+      "origin": "generated",
+      "category": "reading",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": "2026-12-07T22:59:59.000Z",
+      "periodKey": "ONCE",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_daily_code",
+      "title": "30 Minuten programmieren",
+      "description": "Arbeite fokussiert an einem Projekt.",
+      "recurrence": "daily",
+      "origin": "system",
+      "category": "programming",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 100,
+        "currency": 10,
+        "attributes": {
+          "programming": 20,
+          "focus": 5
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "D:2026-12-07",
+      "completedThisPeriod": true,
+      "lastCompletedAt": "2026-12-07T18:00:00.000Z",
+      "available": false
+    },
+    {
+      "id": "q_daily_read",
+      "title": "20 Minuten lesen",
+      "description": "Ein Buch, ein Paper oder eine gute Doku.",
+      "recurrence": "daily",
+      "origin": "system",
+      "category": "reading",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 5
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "D:2026-12-07",
+      "completedThisPeriod": false,
+      "lastCompletedAt": "2026-12-06T09:00:00.000Z",
+      "available": true
+    },
+    {
+      "id": "q_daily_task",
+      "title": "Eine persönliche Aufgabe erledigen",
+      "description": "Etwas, das du schon länger vor dir herschiebst.",
+      "recurrence": "daily",
+      "origin": "system",
+      "category": "personalTask",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "focus": 5
+        },
+        "resources": {
+          "wood": 10,
+          "stone": 10
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "D:2026-12-07",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_weekly_review",
+      "title": "Wochenrückblick schreiben",
+      "description": "Was lief gut, was willst du nächste Woche anders machen?",
+      "recurrence": "weekly",
+      "origin": "system",
+      "category": "creative",
+      "difficulty": "normal",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "creativity": 10
+        },
+        "resources": {
+          "wood": 10,
+          "stone": 5
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "W:2026-W50",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_weekly_sport",
+      "title": "3× Sport diese Woche",
+      "description": "Drei Trainingseinheiten à 30 Minuten.",
+      "recurrence": "weekly",
+      "origin": "system",
+      "category": "exercise",
+      "difficulty": "hard",
+      "reward": {
+        "xp": 250,
+        "currency": 25,
+        "attributes": {
+          "strength": 40
+        },
+        "resources": {
+          "food": 60
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "W:2026-W50",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    }
+  ]
+}

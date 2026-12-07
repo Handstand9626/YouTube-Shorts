@@ -1,0 +1,122 @@
+{
+  "npc": {
+    "id": "npc_1",
+    "name": "Nora Rohde",
+    "age": 49,
+    "personality": {
+      "openness": 0.16,
+      "conscientiousness": 0.86,
+      "extraversion": 0.68,
+      "agreeableness": 0.21,
+      "neuroticism": 0.39
+    },
+    "profession": "farmer",
+    "skills": {
+      "farming": 42.88,
+      "woodcutting": 21,
+      "mining": 30,
+      "building": 17,
+      "research": 11,
+      "social": 37.45
+    },
+    "needs": {
+      "hunger": 59.4,
+      "energy": 60.7,
+      "social": 64.6,
+      "comfort": 100
+    },
+    "relationships": [
+      {
+        "npcId": "npc_9",
+        "affinity": 10,
+        "familiarity": 39,
+        "lastInteractionTick": null
+      },
+      {
+        "npcId": "npc_2",
+        "affinity": 20,
+        "familiarity": 39,
+        "lastInteractionTick": null
+      },
+      {
+        "npcId": "npc_15",
+        "affinity": 23,
+        "familiarity": 26,
+        "lastInteractionTick": 112
+      },
+      {
+        "npcId": "npc_4",
+        "affinity": 2.1,
+        "familiarity": 4,
+        "lastInteractionTick": 119
+      },
+      {
+        "npcId": "npc_6",
+        "affinity": 1.12,
+        "familiarity": 1.6,
+        "lastInteractionTick": 177
+      }
+    ],
+    "memories": [
+      {
+        "tick": 180,
+        "kind": "player",
+        "text": "Reisende Person hat uns 25 Forschungspunkte geschickt.",
+        "importance": 0.6,
+        "npcId": null
+      }
+    ],
+    "schedule": {
+      "wakeHour": 5,
+      "workStartHour": 6,
+      "workEndHour": 14,
+      "sleepHour": 22
+    },
+    "position": {
+      "x": 23,
+      "y": 23
+    },
+    "action": {
+      "type": "sleep",
+      "targetId": "b_1",
+      "target": {
+        "x": 23,
+        "y": 23
+      },
+      "startedAtTick": 228,
+      "untilTick": 241,
+      "reason": "erschöpft"
+    },
+    "goals": [
+      {
+        "id": "g_1",
+        "kind": "masterSkill",
+        "description": "Stufe 60 im eigenen Handwerk erreichen",
+        "progress": 0.71,
+        "targetValue": 60,
+        "targetNpcId": null,
+        "completedAtTick": null
+      }
+    ],
+    "mood": 70.6,
+    "possessions": {
+      "coins": 11.4,
+      "food": 2,
+      "items": []
+    },
+    "homeId": "b_1",
+    "workplaceId": "b_2",
+    "stats": {
+      "mealsEaten": 2,
+      "ticksWorked": 88,
+      "conversations": 1
+    }
+  },
+  "relationshipNames": {
+    "npc_9": "Emil Lind",
+    "npc_2": "Elif Fischer",
+    "npc_15": "Hanna Winter",
+    "npc_4": "Sofia Frank",
+    "npc_6": "Mira Vogt"
+  }
+}

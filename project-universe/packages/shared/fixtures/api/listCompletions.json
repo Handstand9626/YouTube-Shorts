@@ -1,0 +1,43 @@
+{
+  "completions": [
+    {
+      "id": "qc_9ec8046b5b0140f08ed7",
+      "questId": "q_daily_code",
+      "playerId": "local",
+      "periodKey": "D:2026-12-07",
+      "idempotencyKey": "mock-day2-code",
+      "reward": {
+        "xp": 100,
+        "currency": 10,
+        "attributes": {
+          "programming": 20,
+          "focus": 5
+        },
+        "resources": {
+          "research": 25
+        },
+        "items": []
+      },
+      "completedAt": "2026-12-07T18:00:00.000Z"
+    },
+    {
+      "id": "qc_6fbe5deae5d74ef98990",
+      "questId": "q_daily_read",
+      "playerId": "local",
+      "periodKey": "D:2026-12-06",
+      "idempotencyKey": "mock-day1-read",
+      "reward": {
+        "xp": 50,
+        "currency": 5,
+        "attributes": {
+          "knowledge": 10
+        },
+        "resources": {
+          "research": 5
+        },
+        "items": []
+      },
+      "completedAt": "2026-12-06T09:00:00.000Z"
+    }
+  ]
+}

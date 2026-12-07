@@ -1,0 +1,29 @@
+{
+  "id": "q_637bc7992aa74bd88c83",
+  "title": "Gitarre üben",
+  "description": "",
+  "recurrence": "daily",
+  "origin": "custom",
+  "category": "creative",
+  "difficulty": "easy",
+  "reward": {
+    "xp": 25,
+    "currency": 2,
+    "attributes": {
+      "creativity": 5
+    },
+    "resources": {
+      "wood": 5,
+      "stone": 2
+    },
+    "items": []
+  },
+  "status": "active",
+  "createdAt": "2026-12-07T18:00:00.000Z",
+  "updatedAt": "2026-12-07T18:00:00.000Z",
+  "expiresAt": null,
+  "periodKey": "D:2026-12-07",
+  "completedThisPeriod": false,
+  "lastCompletedAt": null,
+  "available": true
+}
