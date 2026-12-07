@@ -1,7 +1,7 @@
 {
   "activities": [
     {
-      "id": "act_5d5dc420ba67454ba998",
+      "id": "act_7323ee5f746e48ebb501",
       "playerId": "local",
       "type": "programming",
       "minutes": 60,
@@ -24,7 +24,7 @@
       "createdAt": "2026-12-07T18:00:00.000Z"
     },
     {
-      "id": "act_d73f9a0c960b40f8962e",
+      "id": "act_6601ab6426d54182840f",
       "playerId": "local",
       "type": "exercise",
       "minutes": 30,

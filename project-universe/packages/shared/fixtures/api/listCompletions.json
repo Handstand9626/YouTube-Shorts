@@ -1,7 +1,7 @@
 {
   "completions": [
     {
-      "id": "qc_9ec8046b5b0140f08ed7",
+      "id": "qc_ed24786ed4094103a374",
       "questId": "q_daily_code",
       "playerId": "local",
       "periodKey": "D:2026-12-07",
@@ -21,7 +21,7 @@
       "completedAt": "2026-12-07T18:00:00.000Z"
     },
     {
-      "id": "qc_6fbe5deae5d74ef98990",
+      "id": "qc_932816d8e5724941b9d1",
       "questId": "q_daily_read",
       "playerId": "local",
       "periodKey": "D:2026-12-06",

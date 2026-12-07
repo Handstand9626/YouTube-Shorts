@@ -17,7 +17,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 600,
       "enabled": true
     },
     {
@@ -36,7 +36,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 300,
       "enabled": true
     },
     {
@@ -56,7 +56,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 20,
       "enabled": true
     },
     {
@@ -75,7 +75,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 240,
       "enabled": true
     },
     {
@@ -95,7 +95,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 480,
       "enabled": true
     },
     {
@@ -115,7 +115,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 360,
       "enabled": true
     },
     {
@@ -134,7 +134,7 @@
         },
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 360,
       "enabled": true
     },
     {
@@ -151,7 +151,7 @@
         "resources": {},
         "items": []
       },
-      "dailyUnitCap": null,
+      "dailyUnitCap": 120,
       "enabled": true
     }
   ]

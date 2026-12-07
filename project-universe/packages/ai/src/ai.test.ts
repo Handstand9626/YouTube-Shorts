@@ -11,6 +11,7 @@ import {
   WorldEngine,
   createPlayer,
   defaultQuests,
+  questRewardViolations,
   toQuestView,
 } from "@universe/simulation";
 import {
@@ -221,6 +222,19 @@ describe("dynamic quest generator", () => {
     for (const draft of drafts) {
       expect(draft.recurrence).toBe("once");
       expect(draft.expiresAt).not.toBeNull();
+    }
+  });
+
+  it("keeps every suggestion within the limits for client-supplied rewards", () => {
+    // Accepting a suggestion posts its reward to POST /quests, which enforces these limits.
+    const worlds = [null, world(), (() => { const w = world(); w.resources.food = 0; w.resources.wood = 0; w.npcs[0]!.homeId = null; return w; })()];
+    for (const w of worlds) {
+      for (let day = 0; day < 20; day++) {
+        const now = new Date(NOW.getTime() + day * 86_400_000);
+        for (const draft of generateQuestDrafts({ now, timeZone: TZ, player: player(), quests: [], world: w, count: 5 })) {
+          expect(questRewardViolations(draft.reward, draft.difficulty)).toEqual([]);
+        }
+      }
     }
   });
 

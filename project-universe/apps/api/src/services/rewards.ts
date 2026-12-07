@@ -16,6 +16,7 @@ import {
   dayKeyOf,
   defaultRewardRules,
   isEmptyResources,
+  questRewardViolations,
   toQuestView,
   type AppliedReward,
 } from "@universe/simulation";
@@ -34,6 +35,9 @@ export interface LogActivityInput {
   note?: string | undefined;
   idempotencyKey?: string | undefined;
 }
+
+/** Smallest allowed minute block for a reward rule (prevents 1-minute blocks × max reward). */
+const MIN_MINUTE_UNIT_SIZE = 10;
 
 function formatGrant(reward: Reward): string {
   const parts = [`+${reward.xp} XP`];
@@ -71,6 +75,12 @@ export class RewardService {
     const next: RewardRule = { ...current };
     for (const [key, value] of Object.entries(patch)) {
       if (value !== undefined) (next as Record<string, unknown>)[key] = value;
+    }
+    // Same ceiling as a "hard" quest per unit block; tiny blocks would multiply it.
+    const problems = questRewardViolations(next.reward, "hard");
+    if (next.unit === "minutes" && next.unitSize < MIN_MINUTE_UNIT_SIZE) problems.push(`Einheit mindestens ${MIN_MINUTE_UNIT_SIZE} Minuten`);
+    if (problems.length > 0) {
+      throw new ApiError("VALIDATION_ERROR", `Regel zu großzügig: ${problems.join(", ")}.`, { problems });
     }
     await this.storage.saveRewardRule(next);
     return next;
@@ -232,7 +242,8 @@ export class RewardService {
       const player = await this.players.load();
       const now = this.clock.now();
       const dayKey = dayKeyOf(now, player.settings.timezone);
-      const today = await this.storage.listActivities(this.players.id, { dayKey, limit: 500 });
+      // No limit: the query is scoped to one day, and a cut-off list would let the daily cap be bypassed.
+      const today = await this.storage.listActivities(this.players.id, { dayKey });
       const unitsToday = today
         .filter((a) => a.type === input.type)
         .reduce((sum, a) => sum + ((rule.unit === "minutes" ? a.minutes : a.count) ?? 0), 0);

@@ -13,7 +13,8 @@ import {
   type ApiRouteName,
   type ServerEvent,
 } from "@universe/shared";
-import { buildApp, type BuiltApp } from "./app.js";
+import { buildApp, isOriginAllowed, type BuiltApp } from "./app.js";
+import { RealtimeHub, type HubSocket } from "./realtime/hub.js";
 import type { Clock } from "./lib/util.js";
 
 const PREFIX = "/api/v1";
@@ -182,6 +183,34 @@ describe("EVOLVE: quests and rewards", () => {
     expect(archived.json.error.code).toBe("QUEST_NOT_AVAILABLE");
   });
 
+  it("rejects inflated custom rewards and recomputes the reward when the difficulty changes", async () => {
+    const app = await setup();
+    const inflated = await call(app, "createQuest", {
+      body: { title: "Exploit", difficulty: "easy", reward: { xp: 1_000_000, resources: { food: 99_999 } } },
+    });
+    expect(inflated.status).toBe(400);
+    expect(inflated.json.error.code).toBe("VALIDATION_ERROR");
+    const items = await call(app, "createQuest", { body: { title: "Kiste", reward: { xp: 10, items: [{ itemId: "supply_crate", quantity: 99 }] } } });
+    expect(items.status).toBe(400);
+    const fair = await call(app, "createQuest", { body: { title: "Fair", difficulty: "hard", reward: { xp: 200, resources: { wood: 100 } } } });
+    expect(fair.status).toBe(201);
+    const id = fair.json.id as string;
+    expect((await call(app, "updateQuest", { params: { id }, body: { reward: { xp: 5000 } } })).status).toBe(400);
+    const downgraded = await call(app, "updateQuest", { params: { id }, body: { difficulty: "easy" } });
+    expect(downgraded.status).toBe(200);
+    expect(downgraded.json.reward.xp).toBe(25);
+  });
+
+  it("bounds reward rule edits", async () => {
+    const app = await setup();
+    const greedy = await call(app, "updateRewardRule", { params: { activityType: "programming" }, body: { reward: { xp: 100_000 } } });
+    expect(greedy.status).toBe(400);
+    const tiny = await call(app, "updateRewardRule", { params: { activityType: "programming" }, body: { unitSize: 1 } });
+    expect(tiny.status).toBe(400);
+    const ok = await call(app, "updateRewardRule", { params: { activityType: "programming" }, body: { unitSize: 15 } });
+    expect(ok.json.unitSize).toBe(15);
+  });
+
   it("logs activities with configurable reward rules", async () => {
     const app = await setup();
     const logged = await call(app, "logActivity", { body: { type: "programming", minutes: 30 } });
@@ -205,7 +234,7 @@ describe("EVOLVE: quests and rewards", () => {
     expect(b.json.replayed).toBe(true);
     expect(b.json.activity.id).toBe(a.json.activity.id);
     expect((await call(app, "listActivities")).json.activities).toHaveLength(4);
-    expect((await call(app, "resetRewardRules")).json.rules.find((r: { activityType: string }) => r.activityType === "reading").dailyUnitCap).toBeNull();
+    expect((await call(app, "resetRewardRules")).json.rules.find((r: { activityType: string }) => r.activityType === "reading").dailyUnitCap).toBe(300);
   });
 
   it("levels up, grants a supply crate and lets the player use it", async () => {
@@ -465,6 +494,68 @@ describe("WebSocket", () => {
 
 // Same guarantees against real PostgreSQL (runs only with TEST_DATABASE_URL).
 const pgUrl = process.env.TEST_DATABASE_URL;
+describe("WebSocket security", () => {
+  it("allows CLI clients, listed and same-origin browsers only", () => {
+    const allowed = ["http://localhost:5173"];
+    expect(isOriginAllowed(undefined, "127.0.0.1:3001", allowed)).toBe(true);
+    expect(isOriginAllowed("http://localhost:5173", "127.0.0.1:3001", allowed)).toBe(true);
+    expect(isOriginAllowed("http://192.168.1.5:5173", "192.168.1.5:5173", allowed)).toBe(true);
+    expect(isOriginAllowed("https://evil.example", "127.0.0.1:3001", allowed)).toBe(false);
+    expect(isOriginAllowed("not a url", "127.0.0.1:3001", allowed)).toBe(false);
+  });
+
+  it("refuses the upgrade for foreign origins", async () => {
+    const app = await setup();
+    await app.app.listen({ host: "127.0.0.1", port: 0 });
+    const { port } = app.app.server.address() as { port: number };
+    const status = await new Promise<number>((resolve) => {
+      const socket = new WebSocket(`ws://127.0.0.1:${port}/ws`, { origin: "https://evil.example" });
+      socket.on("unexpected-response", (_req, res) => resolve(res.statusCode ?? 0));
+      socket.on("open", () => {
+        socket.close();
+        resolve(101);
+      });
+      socket.on("error", () => {});
+    });
+    expect(status).toBe(403);
+  });
+
+  it("drops message floods and hides internal error details", async () => {
+    let now = 0;
+    let handled = 0;
+    const errors: unknown[] = [];
+    const hub = new RealtimeHub(
+      () => {
+        handled++;
+        if (handled === 1) throw new Error("secret stack detail");
+      },
+      (error) => errors.push(error),
+      () => now,
+    );
+    const sent: string[] = [];
+    const listeners: Record<string, (data?: unknown) => void> = {};
+    const socket: HubSocket = {
+      readyState: 1,
+      send: (data) => sent.push(data),
+      close: () => {},
+      on: (event: string, listener: (data?: unknown) => void) => {
+        listeners[event] = listener;
+        return socket;
+      },
+    } as HubSocket;
+    hub.attach(socket, []);
+    for (let i = 0; i < 100; i++) listeners.message!(JSON.stringify({ type: "world.requestSnapshot" }));
+    await new Promise((r) => setTimeout(r, 10));
+    expect(handled).toBe(30);
+    expect(errors).toHaveLength(1);
+    expect(sent.join("")).not.toContain("secret");
+    now = 1000;
+    listeners.message!(JSON.stringify({ type: "world.requestSnapshot" }));
+    await new Promise((r) => setTimeout(r, 10));
+    expect(handled).toBe(31);
+  });
+});
+
 describe.skipIf(!pgUrl)("PostgreSQL storage", () => {
   async function freshPostgres(): Promise<Storage> {
     const { default: pg } = await import("pg");

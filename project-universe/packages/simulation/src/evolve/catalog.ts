@@ -52,6 +52,21 @@ export const ACTIVITY_LABELS: Record<ActivityType, string> = {
 // Default reward rules (configurable at runtime via /rewards/rules)
 // ---------------------------------------------------------------------------
 
+/**
+ * Default daily caps (minutes or count) above which an activity is still logged but earns
+ * nothing more. Keeps XP and the island economy plausible; adjustable via `PUT /rewards/rules`.
+ */
+export const DEFAULT_DAILY_UNIT_CAPS: Record<ActivityType, number> = {
+  programming: 600,
+  reading: 300,
+  personalTask: 20,
+  exercise: 240,
+  learning: 480,
+  creative: 360,
+  social: 360,
+  meditation: 120,
+};
+
 export function defaultRewardRules(): RewardRule[] {
   const rule = (
     activityType: ActivityType,
@@ -64,7 +79,7 @@ export function defaultRewardRules(): RewardRule[] {
     unit,
     unitSize,
     reward: reward(r),
-    dailyUnitCap: null,
+    dailyUnitCap: DEFAULT_DAILY_UNIT_CAPS[activityType],
     enabled: true,
   });
   return [
@@ -132,6 +147,36 @@ export function defaultQuestReward(category: QuestCategory, difficulty: QuestDif
     attributes: { [profile.attribute]: Math.floor(xp / 5) },
     resources,
   });
+}
+
+/** Upper bounds for a client-supplied quest reward (custom quests, edits). */
+export interface RewardLimits {
+  xp: number;
+  currency: number;
+  attributesTotal: number;
+  resourcesTotal: number;
+}
+
+/**
+ * Client-supplied rewards may be at most twice the default for the difficulty. Without this
+ * bound a single custom quest could grant unlimited XP and world resources.
+ */
+export function questRewardLimits(difficulty: QuestDifficulty): RewardLimits {
+  const xp = DIFFICULTY_XP[difficulty] * 2;
+  return { xp, currency: Math.floor(xp / 5), attributesTotal: Math.floor(xp / 2), resourcesTotal: xp };
+}
+
+/** Returns human-readable violations (German); empty when the reward is within the limits. */
+export function questRewardViolations(reward: Reward, difficulty: QuestDifficulty): string[] {
+  const limits = questRewardLimits(difficulty);
+  const sum = (bag: Partial<Record<string, number>>) => Object.values(bag).reduce<number>((s, v) => s + (v ?? 0), 0);
+  const problems: string[] = [];
+  if (reward.xp > limits.xp) problems.push(`höchstens ${limits.xp} XP`);
+  if (reward.currency > limits.currency) problems.push(`höchstens ${limits.currency} Währung`);
+  if (sum(reward.attributes) > limits.attributesTotal) problems.push(`höchstens ${limits.attributesTotal} Attributpunkte`);
+  if (sum(reward.resources) > limits.resourcesTotal) problems.push(`höchstens ${limits.resourcesTotal} Ressourcen`);
+  if (reward.items.length > 0) problems.push("keine Gegenstände");
+  return problems;
 }
 
 // ---------------------------------------------------------------------------

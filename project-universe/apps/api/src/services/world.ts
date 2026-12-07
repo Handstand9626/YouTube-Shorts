@@ -48,6 +48,8 @@ export class WorldRunner {
   private timer: NodeJS.Timeout | null = null;
   private running = false;
   private ticksSinceSave = 0;
+  /** True while an autosave is in flight (slow storage must not queue one save per tick). */
+  private autosaving = false;
   private lastTickBroadcast = 0;
   private lastSavedAt: string | null = null;
   private lastSavedTick: number | null = null;
@@ -170,8 +172,13 @@ export class WorldRunner {
     } catch (error) {
       this.logger.error({ err: error }, "Simulation tick failed");
     }
-    if (this.ticksSinceSave >= this.config.AUTOSAVE_EVERY_TICKS) {
-      void this.save().catch((error) => this.logger.error({ err: error }, "Autosave failed"));
+    if (this.ticksSinceSave >= this.config.AUTOSAVE_EVERY_TICKS && !this.autosaving) {
+      this.autosaving = true;
+      void this.save()
+        .catch((error) => this.logger.error({ err: error }, "Autosave failed"))
+        .finally(() => {
+          this.autosaving = false;
+        });
     }
     this.schedule();
   }
@@ -223,11 +230,13 @@ export class WorldRunner {
 
   async save(): Promise<{ savedAt: string; tick: number }> {
     return this.saveLock.run(async () => {
+      const ticksCovered = this.ticksSinceSave;
       const stored = await this.storage.saveWorldSnapshot(
         createSnapshotInput(this.engine.snapshot()),
         this.config.SNAPSHOT_RETENTION,
       );
-      this.ticksSinceSave = 0;
+      // Ticks simulated while the write was in flight are not in this snapshot.
+      this.ticksSinceSave = Math.max(0, this.ticksSinceSave - ticksCovered);
       this.lastSavedAt = stored.savedAt;
       this.lastSavedTick = stored.tick;
       return { savedAt: stored.savedAt, tick: stored.tick };

@@ -1,7 +1,7 @@
 {
   "messages": [
     {
-      "id": "msg_75808f0a43e04a76b19f",
+      "id": "msg_599e849ef16a426392a4",
       "role": "user",
       "content": "Merke dir, dass ich morgens am besten lerne",
       "createdAt": "2026-12-07T18:00:00.000Z",
@@ -10,7 +10,7 @@
       "actions": []
     },
     {
-      "id": "msg_596319d452d445f29eee",
+      "id": "msg_fad746fe2af84e788c28",
       "role": "assistant",
       "content": "Gemerkt (Notiz): „Ich lerne morgens am besten“",
       "createdAt": "2026-12-07T18:00:00.000Z",
@@ -23,13 +23,13 @@
           "payload": {
             "content": "Ich lerne morgens am besten",
             "kind": "note",
-            "memoryId": "mem_37d1820427914b0ea63c"
+            "memoryId": "mem_cdcd4440978d493bae1b"
           }
         }
       ]
     },
     {
-      "id": "msg_5bc368c5dd464a279455",
+      "id": "msg_1098c58f5f374d72ba91",
       "role": "user",
       "content": "Wie geht es der Insel?",
       "createdAt": "2026-12-07T18:00:00.000Z",
@@ -38,7 +38,7 @@
       "actions": []
     },
     {
-      "id": "msg_5d605227d45447d7aaeb",
+      "id": "msg_05b4f317293e47adb2a3",
       "role": "assistant",
       "content": "Aurora hat 20 Bewohner, die Stimmung ist zufrieden (68 %). Es ist Tag 2 im Frühling, Jahr 1.\nVorräte: 236 Nahrung, 84 Holz, 58 Stein, 52 Forschungspunkte.\nDie Nahrung reicht für etwa 5,9 Tage.\nAlle haben ein Dach über dem Kopf.",
       "createdAt": "2026-12-07T18:00:00.000Z",

@@ -1,7 +1,7 @@
 [
   {
     "type": "world.log",
-    "ts": "2026-12-07T21:39:21.554Z",
+    "ts": "2026-12-07T22:25:54.795Z",
     "payload": {
       "id": "log_1",
       "tick": 36,
@@ -12,7 +12,7 @@
   },
   {
     "type": "world.event",
-    "ts": "2026-12-07T21:39:21.555Z",
+    "ts": "2026-12-07T22:25:54.796Z",
     "payload": {
       "phase": "started",
       "event": {
@@ -27,7 +27,7 @@
   },
   {
     "type": "world.tick",
-    "ts": "2026-12-07T21:39:21.556Z",
+    "ts": "2026-12-07T22:25:54.797Z",
     "payload": {
       "time": {
         "tick": 36,
@@ -259,7 +259,7 @@
   },
   {
     "type": "player.updated",
-    "ts": "2026-12-07T21:39:21.558Z",
+    "ts": "2026-12-07T22:25:54.799Z",
     "payload": {
       "id": "local",
       "name": "Reisende Person",
@@ -357,7 +357,7 @@
   },
   {
     "type": "achievement.unlocked",
-    "ts": "2026-12-07T21:39:21.561Z",
+    "ts": "2026-12-07T22:25:54.803Z",
     "payload": {
       "achievement": {
         "id": "first_quest",
@@ -377,7 +377,7 @@
   },
   {
     "type": "notification",
-    "ts": "2026-12-07T21:39:21.561Z",
+    "ts": "2026-12-07T22:25:54.803Z",
     "payload": {
       "level": "success",
       "title": "Quest erledigt: 20 Minuten lesen",
@@ -386,7 +386,7 @@
   },
   {
     "type": "quest.completed",
-    "ts": "2026-12-07T21:39:21.561Z",
+    "ts": "2026-12-07T22:25:54.804Z",
     "payload": {
       "quest": {
         "id": "q_daily_read",
@@ -417,7 +417,7 @@
         "available": false
       },
       "completion": {
-        "id": "qc_6fbe5deae5d74ef98990",
+        "id": "qc_932816d8e5724941b9d1",
         "questId": "q_daily_read",
         "playerId": "local",
         "periodKey": "D:2026-12-06",
@@ -571,22 +571,22 @@
   },
   {
     "type": "simulation.state",
-    "ts": "2026-12-07T21:39:21.583Z",
+    "ts": "2026-12-07T22:25:54.829Z",
     "payload": {
       "tick": 180,
       "speed": 1,
       "paused": false,
       "tickIntervalMs": 1000,
-      "lastSavedAt": "2026-12-07T21:39:21.583Z",
+      "lastSavedAt": "2026-12-07T22:25:54.829Z",
       "lastSavedTick": 180,
       "lastOfflineReport": null
     }
   },
   {
     "type": "nexus.message",
-    "ts": "2026-12-07T21:39:21.592Z",
+    "ts": "2026-12-07T22:25:54.840Z",
     "payload": {
-      "id": "msg_75808f0a43e04a76b19f",
+      "id": "msg_599e849ef16a426392a4",
       "role": "user",
       "content": "Merke dir, dass ich morgens am besten lerne",
       "createdAt": "2026-12-07T18:00:00.000Z",
@@ -597,7 +597,7 @@
   },
   {
     "type": "building.updated",
-    "ts": "2026-12-07T21:39:21.598Z",
+    "ts": "2026-12-07T22:25:54.847Z",
     "payload": {
       "change": "placed",
       "building": {
@@ -618,11 +618,11 @@
   },
   {
     "type": "quest.updated",
-    "ts": "2026-12-07T21:39:21.607Z",
+    "ts": "2026-12-07T22:25:54.857Z",
     "payload": {
       "change": "created",
       "quest": {
-        "id": "q_637bc7992aa74bd88c83",
+        "id": "q_bd275c7d2c1c4a57b9bd",
         "title": "Gitarre üben",
         "description": "",
         "recurrence": "daily",

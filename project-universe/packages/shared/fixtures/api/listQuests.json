@@ -1,36 +1,7 @@
 {
   "quests": [
     {
-      "id": "q_637bc7992aa74bd88c83",
-      "title": "Gitarre üben",
-      "description": "",
-      "recurrence": "daily",
-      "origin": "custom",
-      "category": "creative",
-      "difficulty": "easy",
-      "reward": {
-        "xp": 25,
-        "currency": 2,
-        "attributes": {
-          "creativity": 5
-        },
-        "resources": {
-          "wood": 5,
-          "stone": 2
-        },
-        "items": []
-      },
-      "status": "active",
-      "createdAt": "2026-12-07T18:00:00.000Z",
-      "updatedAt": "2026-12-07T18:00:00.000Z",
-      "expiresAt": null,
-      "periodKey": "D:2026-12-07",
-      "completedThisPeriod": false,
-      "lastCompletedAt": null,
-      "available": true
-    },
-    {
-      "id": "q_b04a95d7f66f4c6896cb",
+      "id": "q_00ac7c23e3cf4a67a00b",
       "title": "Einer Person eine nette Nachricht schreiben",
       "description": "Ein ehrliches Dankeschön oder ein kurzes Hallo.",
       "recurrence": "once",
@@ -58,7 +29,7 @@
       "available": true
     },
     {
-      "id": "q_bca9f920cef74bf2bc37",
+      "id": "q_01af3549aa944916aba9",
       "title": "15 Seiten lesen",
       "description": "Sachbuch, Roman oder Fachartikel – Hauptsache bewusst gelesen.",
       "recurrence": "once",
@@ -81,6 +52,35 @@
       "updatedAt": "2026-12-07T18:00:00.000Z",
       "expiresAt": "2026-12-07T22:59:59.000Z",
       "periodKey": "ONCE",
+      "completedThisPeriod": false,
+      "lastCompletedAt": null,
+      "available": true
+    },
+    {
+      "id": "q_bd275c7d2c1c4a57b9bd",
+      "title": "Gitarre üben",
+      "description": "",
+      "recurrence": "daily",
+      "origin": "custom",
+      "category": "creative",
+      "difficulty": "easy",
+      "reward": {
+        "xp": 25,
+        "currency": 2,
+        "attributes": {
+          "creativity": 5
+        },
+        "resources": {
+          "wood": 5,
+          "stone": 2
+        },
+        "items": []
+      },
+      "status": "active",
+      "createdAt": "2026-12-07T18:00:00.000Z",
+      "updatedAt": "2026-12-07T18:00:00.000Z",
+      "expiresAt": null,
+      "periodKey": "D:2026-12-07",
       "completedThisPeriod": false,
       "lastCompletedAt": null,
       "available": true

@@ -22,9 +22,15 @@ const OPEN = 1;
 /** Drop clients that cannot keep up instead of buffering unbounded data. */
 const MAX_BUFFERED_BYTES = 4 * 1024 * 1024;
 
+/** Token bucket per client: bursts up to 30 messages, refills 10 per second. Excess is dropped. */
+const RATE_CAPACITY = 30;
+const RATE_REFILL_PER_SECOND = 10;
+
 interface Client {
   socket: HubSocket;
   channels: Set<SubscriptionChannel>;
+  tokens: number;
+  refilledAt: number;
 }
 
 export type ClientMessageHandler = (message: ClientMessage, reply: (event: ServerEvent) => void) => void | Promise<void>;
@@ -37,7 +43,11 @@ export function makeEvent<T extends ServerEventType>(type: T, payload: ServerEve
 export class RealtimeHub {
   private readonly clients = new Set<Client>();
 
-  constructor(private readonly onMessage: ClientMessageHandler) {}
+  constructor(
+    private readonly onMessage: ClientMessageHandler,
+    private readonly onError: (error: unknown) => void = () => {},
+    private readonly clock: () => number = Date.now,
+  ) {}
 
   get size(): number {
     return this.clients.size;
@@ -45,7 +55,7 @@ export class RealtimeHub {
 
   /** Registers a socket; `greeting` events are sent immediately (hello, snapshot, state). */
   attach(socket: HubSocket, greeting: ServerEvent[]): void {
-    const client: Client = { socket, channels: new Set(SUBSCRIPTION_CHANNELS) };
+    const client: Client = { socket, channels: new Set(SUBSCRIPTION_CHANNELS), tokens: RATE_CAPACITY, refilledAt: this.clock() };
     this.clients.add(client);
     socket.on("close", () => this.clients.delete(client));
     socket.on("message", (raw) => void this.handle(client, raw));
@@ -79,7 +89,18 @@ export class RealtimeHub {
     client.socket.send(JSON.stringify(event));
   }
 
+  private allow(client: Client): boolean {
+    const now = this.clock();
+    client.tokens = Math.min(RATE_CAPACITY, client.tokens + ((now - client.refilledAt) / 1000) * RATE_REFILL_PER_SECOND);
+    client.refilledAt = now;
+    if (client.tokens < 1) return false;
+    client.tokens -= 1;
+    return true;
+  }
+
   private async handle(client: Client, raw: unknown): Promise<void> {
+    // Flooding (e.g. snapshot requests or speed changes that each trigger a save) is dropped.
+    if (!this.allow(client)) return;
     const reply = (event: ServerEvent) => this.sendTo(client, event, true);
     let data: unknown;
     try {
@@ -104,7 +125,9 @@ export class RealtimeHub {
     try {
       await this.onMessage(parsed.data, reply);
     } catch (error) {
-      reply(makeEvent("error", { code: "INTERNAL_ERROR", message: (error as Error).message }));
+      // Do not leak internal details to clients; log them on the server instead.
+      this.onError(error);
+      reply(makeEvent("error", { code: "INTERNAL_ERROR", message: "Interner Fehler bei der Verarbeitung der Nachricht." }));
     }
   }
 }

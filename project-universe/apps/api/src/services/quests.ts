@@ -1,5 +1,5 @@
 import type { Quest, QuestCompletion, QuestDraft, QuestView } from "@universe/shared";
-import { createQuest, toQuestView } from "@universe/simulation";
+import { createQuest, defaultQuestReward, questRewardViolations, toQuestView } from "@universe/simulation";
 import type { Storage } from "@universe/database";
 import { ApiError, notFound } from "../lib/errors.js";
 import { newId, type Clock } from "../lib/util.js";
@@ -10,6 +10,17 @@ export type QuestStatusFilter = "active" | "completed" | "archived" | "expired" 
 
 /** Completions considered for period state / lastCompletedAt (MVP scale; see ROADMAP). */
 const COMPLETION_SCAN_LIMIT = 5000;
+
+/** Rejects client-supplied rewards above the limits for the difficulty (anti-exploit). */
+function assertRewardWithinLimits(reward: Quest["reward"], difficulty: Quest["difficulty"]): void {
+  const problems = questRewardViolations(reward, difficulty);
+  if (problems.length > 0) {
+    throw new ApiError("VALIDATION_ERROR", `Belohnung zu hoch für Schwierigkeit „${difficulty}“: ${problems.join(", ")}.`, {
+      difficulty,
+      problems,
+    });
+  }
+}
 
 export class QuestService {
   constructor(
@@ -34,8 +45,15 @@ export class QuestService {
       this.timezone(),
     ]);
     const now = this.clock.now();
+    // Group once instead of scanning all completions for every quest (O(quests + completions)).
+    const byQuest = new Map<string, QuestCompletion[]>();
+    for (const completion of completions) {
+      const list = byQuest.get(completion.questId);
+      if (list) list.push(completion);
+      else byQuest.set(completion.questId, [completion]);
+    }
     return quests
-      .map((q) => toQuestView(q, completions, now, tz))
+      .map((q) => toQuestView(q, byQuest.get(q.id) ?? [], now, tz))
       .filter((q) => filter.status === "all" || q.status === filter.status)
       .filter((q) => !filter.recurrence || q.recurrence === filter.recurrence)
       .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
@@ -62,6 +80,7 @@ export class QuestService {
     expiresAt?: string | null | undefined;
     origin?: Quest["origin"];
   }): Promise<QuestView> {
+    if (input.reward) assertRewardWithinLimits(input.reward, input.difficulty);
     const quest = createQuest({
       id: newId("q"),
       title: input.title,
@@ -86,6 +105,13 @@ export class QuestService {
     const updated: Quest = { ...quest, updatedAt: this.clock.now().toISOString() };
     for (const [key, value] of Object.entries(patch)) {
       if (value !== undefined) (updated as Record<string, unknown>)[key] = value;
+    }
+    if (patch.reward) {
+      assertRewardWithinLimits(updated.reward, updated.difficulty);
+    } else if (patch.difficulty !== undefined || patch.category !== undefined) {
+      // Changing difficulty/category without a new reward recomputes the default reward, so
+      // "hard" rewards cannot be kept on a quest that was downgraded to "easy" (and vice versa).
+      updated.reward = defaultQuestReward(updated.category, updated.difficulty);
     }
     await this.storage.saveQuest(this.players.id, updated);
     const view = await this.view(updated);

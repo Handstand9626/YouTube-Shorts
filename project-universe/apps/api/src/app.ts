@@ -1,4 +1,4 @@
-import Fastify, { type FastifyInstance } from "fastify";
+import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from "fastify";
 import cors from "@fastify/cors";
 import websocket from "@fastify/websocket";
 import { API_PREFIX, LOCAL_PLAYER_ID, MAIN_WORLD_ID, WS_PATH, WS_PROTOCOL_VERSION } from "@universe/shared";
@@ -18,6 +18,21 @@ import { PlayerService } from "./services/player.js";
 import { QuestService } from "./services/quests.js";
 import { RewardService } from "./services/rewards.js";
 import { WorldRunner } from "./services/world.js";
+
+/**
+ * WebSocket origin policy: requests without `Origin` (CLI tools, tests, server-to-server) are
+ * allowed; browser origins must be listed in CORS_ORIGIN or be same-origin with the request host
+ * (e.g. the Vite dev proxy, which forwards the browser's Host header).
+ */
+export function isOriginAllowed(origin: string | undefined, host: string | undefined, allowed: readonly string[]): boolean {
+  if (!origin) return true;
+  if (allowed.includes("*") || allowed.includes(origin)) return true;
+  try {
+    return host !== undefined && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
 
 export interface BuildAppOptions {
   config: AppConfig;
@@ -51,7 +66,7 @@ export async function buildApp(options: BuildAppOptions): Promise<BuiltApp> {
     if (!world) return;
     if (message.type === "simulation.setSpeed") await world.setSpeed(message.speed);
     if (message.type === "world.requestSnapshot") reply(makeEvent("world.snapshot", world.view()));
-  });
+  }, (error) => app.log.error({ err: error }, "WebSocket message failed"));
 
   const players = new PlayerService(storage, clock, hub);
   await players.ensureSeeded(config);
@@ -93,13 +108,22 @@ export async function buildApp(options: BuildAppOptions): Promise<BuiltApp> {
     void reply.status(404).send({ error: { code: "NOT_FOUND", message: `Route ${request.method} ${request.url} existiert nicht.` } });
   });
 
+  const allowedOrigins = config.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean);
   await app.register(cors, {
-    origin: config.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean),
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   });
   await app.register(websocket, { options: { maxPayload: 64 * 1024 } });
 
-  app.get(WS_PATH, { websocket: true }, (socket) => {
+  // Browsers do not apply CORS to WebSockets: without this check any website could open
+  // ws://127.0.0.1:3001/ws from the user's browser, read the player and control the world.
+  const wsOriginCheck = async (request: FastifyRequest, reply: FastifyReply) => {
+    if (!isOriginAllowed(request.headers.origin, request.headers.host, allowedOrigins)) {
+      return reply.status(403).send({ error: { code: "PERMISSION_DENIED", message: "Origin nicht erlaubt." } });
+    }
+    return undefined;
+  };
+  app.get(WS_PATH, { websocket: true, preValidation: wsOriginCheck }, (socket) => {
     const runner = ctx.world;
     hub.attach(socket as unknown as HubSocket, [
       makeEvent("hello", {
