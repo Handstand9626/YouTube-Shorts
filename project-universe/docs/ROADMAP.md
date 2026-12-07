@@ -7,18 +7,18 @@ Status-Legende: ✅ umgesetzt · 🚧 in Arbeit · ⏳ geplant
 | # | Ziel | Status |
 |---|---|---|
 | 1 | Projektstruktur, Vertrag (`packages/shared`), Doku, Übergabe | ✅ |
-| 2 | Lokales Spielerprofil | 🚧 |
-| 3 | XP- und Levelsystem | 🚧 |
-| 4 | Questverwaltung (daily/weekly/once, custom, generated, idempotent) | 🚧 |
-| 5 | Ressourcenverwaltung | 🚧 |
-| 6 | Kleine Insel mit 20 NPCs | 🚧 |
-| 7 | Nahrung, Holz, Stein, Forschungspunkte | 🚧 |
-| 8 | Fünf Gebäudetypen | 🚧 |
-| 9 | Autonome NPC-Tagesabläufe | 🚧 |
-| 10 | Persistente Spielstände | 🚧 |
-| 11 | REST-API + WebSocket | 🚧 |
-| 12 | Regelbasierter Nexus | 🚧 |
-| 13 | Reale Quests → Weltentwicklung | 🚧 |
+| 2 | Lokales Spielerprofil (Name, Zeitzone, Titel, Pause) | ✅ Backend |
+| 3 | XP- und Levelsystem (Kurve, Attribute, Level-Boni, Achievements, Titel, Streak) | ✅ Backend |
+| 4 | Questverwaltung (daily/weekly/once, custom, generated, idempotent) | ✅ Backend |
+| 5 | Ressourcenverwaltung (Vorräte, Produktion, Verbrauch, Preise) | ✅ Backend |
+| 6 | Kleine Insel mit 20 NPCs (48×48, Seed) | ✅ Backend |
+| 7 | Nahrung, Holz, Stein, Forschungspunkte | ✅ Backend |
+| 8 | Fünf Gebäudetypen (Haus, Farm, Holzfällerlager, Steinbruch, Bibliothek) | ✅ Backend |
+| 9 | Autonome NPC-Tagesabläufe (Utility AI + Regeln) | ✅ Backend |
+| 10 | Persistente Spielstände (PostgreSQL/Datei, Snapshots mit Prüfsumme, Outbox) | ✅ Backend |
+| 11 | REST-API + WebSocket | ✅ Backend |
+| 12 | Regelbasierter Nexus (Chat, Erinnerungen, Tageszusammenfassung, Questgenerator) | ✅ Backend |
+| 13 | Reale Quests → Weltentwicklung (Grants genau einmal) | ✅ Backend |
 | – | Frontend (Weltansicht, Dashboard, Quests, Nexus-Chat) | ⏳ Codex |
 
 (Der tatsächliche Stand steht immer in `docs/HANDOFF.md`.)
@@ -42,6 +42,16 @@ Status-Legende: ✅ umgesetzt · 🚧 in Arbeit · ⏳ geplant
   zwischen Siedlungen, historische Chronik mit Epochen-Zusammenfassungen.
 - Echte Angebot/Nachfrage-Märkte mit NPC-Kauf/Verkauf.
 - Emergente Ereignisketten (Hungersnot → Migration → neue Siedlung).
+
+### Bekannte Lücken aus Phase 1 (Backend)
+
+- Proaktive Nexus-Nachrichten (z. B. bei Forschung/Level-up) – Event `nexus.message` ist bereit.
+- `quest.updated` mit `change: "expired"` wird noch nicht aktiv gesendet (Status wird beim Lesen
+  berechnet).
+- Quest-Ansichten lesen bis zu 5000 Abschlüsse pro Anfrage – für Jahre an Daten Aggregation
+  einführen.
+- Voice (STT/TTS): Schnittstellen vorbereitet (`packages/ai/src/voice`), nicht implementiert.
+- Kein Rate-Limiting/Auth (lokaler Einzelspieler-Betrieb).
 
 ## Technische Roadmap
 

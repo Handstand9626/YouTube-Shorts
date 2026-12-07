@@ -71,22 +71,28 @@ export function parseConfig(env: Record<string, string | undefined>): AppConfig 
 /**
  * Load `.env` from the monorepo root (if present, without overriding real env vars) and parse.
  * Uses Node's built-in `process.loadEnvFile` – no dotenv dependency.
+ * A relative `DATA_DIR` is resolved against the monorepo root, so the save file is the same
+ * no matter from which directory the API is started.
  */
-export function loadConfig(options: { envFile?: string } = {}): AppConfig {
-  const envFile = options.envFile ?? findEnvFile(process.cwd());
+export function loadConfig(options: { envFile?: string; rootDir?: string } = {}): AppConfig {
+  const rootDir = options.rootDir ?? findRoot(process.cwd());
+  const envFile = options.envFile ?? (rootDir ? path.join(rootDir, ".env") : null);
   if (envFile && existsSync(envFile)) {
     const before = { ...process.env };
     process.loadEnvFile(envFile);
     // Real environment variables win over .env values.
     for (const [key, value] of Object.entries(before)) process.env[key] = value;
   }
-  return parseConfig(process.env);
+  const config = parseConfig(process.env);
+  if (rootDir && !path.isAbsolute(config.DATA_DIR)) config.DATA_DIR = path.resolve(rootDir, config.DATA_DIR);
+  return config;
 }
 
-function findEnvFile(start: string): string | null {
+/** Monorepo root = nearest ancestor containing `pnpm-workspace.yaml`. */
+export function findRoot(start: string): string | null {
   let dir = start;
   for (let i = 0; i < 5; i++) {
-    if (existsSync(path.join(dir, "pnpm-workspace.yaml"))) return path.join(dir, ".env");
+    if (existsSync(path.join(dir, "pnpm-workspace.yaml"))) return dir;
     const parent = path.dirname(dir);
     if (parent === dir) break;
     dir = parent;

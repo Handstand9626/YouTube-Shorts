@@ -44,6 +44,28 @@
    und `WorldGrant` (Outbox) → `WorldRunner` übernimmt den Grant beim nächsten Tick in den
    Ressourcenvorrat, NPCs erinnern sich daran.
 
+## API-Schicht (`apps/api/src`)
+
+| Datei | Aufgabe |
+|---|---|
+| `main.ts` | Config laden, Storage erzeugen, `buildApp`, `listen`, Tick-Schleife starten, SIGINT/SIGTERM → speichern |
+| `app.ts` | `buildApp({ config, storage, clock?, fetch? })`: Services verdrahten, Fastify + CORS + WebSocket, Fehlerformat, Routen unter `/api/v1` |
+| `services/world.ts` | `WorldRunner`: Engine, Tick-Schleife (`TICK_INTERVAL_MS / speed`), `world.tick` gedrosselt (≤ 5/s), Autosave, Offline-Nachsimulation, Grant-Sync, Befehle |
+| `services/player.ts` | `PlayerService`: Seed (Spieler, Standard-Quests, Belohnungsregeln), Profil, Pause, Items; hält den **Spieler-Mutex** |
+| `services/rewards.ts` | `RewardService`: einziger Auszahlungsweg (Quests, Aktivitäten), Idempotenz + Replay, atomarer Commit |
+| `services/quests.ts` | `QuestService`: Views pro Periode, CRUD, Anlage generierter Quests |
+| `services/nexus.ts` | `NexusService`: Kontext laden, Nexus ausführen, **Effekte** (Erinnerung speichern/löschen) ausführen, Persönlichkeit, Berechtigungen, Provider-Status, NPC-Gedanken |
+| `realtime/hub.ts` | `RealtimeHub`: Kanäle pro Client, Begrüßung, Ping/Pong, Client-Befehle, Schutz vor langsamen Clients |
+| `routes/*.ts` | dünne Routen: Eingaben mit Zod (`packages/shared`) prüfen, Service aufrufen |
+| `scripts/generate-mocks.ts` | Fixtures aus echtem Backend für das Frontend |
+
+Nexus selbst schreibt nie: `respondWithRules` liefert Text, Aktionen und **Effekte**; der
+`NexusService` führt die Effekte aus. Dadurch bleibt Nexus deterministisch testbar und das
+Berechtigungssystem an genau einer Stelle durchgesetzt.
+
+Konfliktschutz bei Belohnungen, von innen nach außen: Unique-Constraints in der Datenbank →
+optimistische Spieler-Version → Spieler-Mutex im Prozess → Idempotency-Key des Clients.
+
 ## Persistenz („zuverlässiges Speichersystem“)
 
 - **Spieler** = ein JSON-Dokument (`PlayerState`) mit `version` (optimistic locking).

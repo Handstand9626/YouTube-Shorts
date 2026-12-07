@@ -1,5 +1,8 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ConfigError, parseConfig, redactConfig } from "./index.js";
+import { ConfigError, findRoot, loadConfig, parseConfig, redactConfig } from "./index.js";
 
 describe("config", () => {
   it("applies defaults (file storage, rules AI, no autostart override)", () => {
@@ -33,5 +36,31 @@ describe("config", () => {
     );
     expect(JSON.stringify(redacted)).not.toContain("secret");
     expect(JSON.stringify(redacted)).not.toContain("sk-x");
+  });
+
+  it("loads .env from the monorepo root and resolves DATA_DIR against it", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "universe-cfg-"));
+    try {
+      writeFileSync(path.join(root, "pnpm-workspace.yaml"), "packages: []\n");
+      writeFileSync(path.join(root, ".env"), "DATA_DIR=saves\nWORLD_NAME=Testinsel\n");
+      const nested = path.join(root, "apps", "api");
+      mkdirSync(nested, { recursive: true });
+      expect(findRoot(nested)).toBe(root);
+      const saved = { DATA_DIR: process.env.DATA_DIR, WORLD_NAME: process.env.WORLD_NAME };
+      delete process.env.DATA_DIR;
+      delete process.env.WORLD_NAME;
+      try {
+        const config = loadConfig({ rootDir: root });
+        expect(config.DATA_DIR).toBe(path.join(root, "saves"));
+        expect(config.WORLD_NAME).toBe("Testinsel");
+      } finally {
+        for (const [key, value] of Object.entries(saved)) {
+          if (value === undefined) delete process.env[key];
+          else process.env[key] = value;
+        }
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

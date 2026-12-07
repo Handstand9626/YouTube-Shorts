@@ -8,7 +8,11 @@
 - WebSocket: `ws://127.0.0.1:3001/ws`
 - Format: JSON, UTF-8. Zeitstempel: ISO-8601 UTC (`2026-12-07T18:00:00.000Z`).
 - Auth: keine (lokales Einzelspieler-Profil `local`). Mehrbenutzer → Roadmap.
-- CORS: erlaubt Origins aus `CORS_ORIGIN` (Default `http://localhost:5173`).
+- CORS: erlaubt Origins aus `CORS_ORIGIN` (Default `http://localhost:5173`, kommagetrennt mehrere).
+- Statuscodes: `200` OK, `201` angelegt (`POST /quests`, `POST /quests/generate`,
+  `POST /activities`, `POST /world/buildings`, `POST /nexus/memories`), `204` ohne Inhalt
+  (`DELETE /nexus/memories/:id`). Aktions-Endpunkte ohne Body (z. B. `POST /player/resume`)
+  akzeptieren auch einen leeren JSON-Body.
 
 ## Fehlerformat
 
@@ -41,6 +45,13 @@ Idempotency-Key – entweder als Header `Idempotency-Key: <uuid>` oder als Body-
 (Unique-Constraint `questId + periodKey`), dass eine Quest pro Periode nur einmal belohnt wird.
 **Empfehlung für das Frontend:** pro Klick einen UUID-Key erzeugen (`crypto.randomUUID()`).
 
+Bei einem Replay (`replayed: true`) enthält `outcome` die damals gespeicherte Grundbelohnung
+(`granted`), den **aktuellen** Spieler, `levelBefore = levelAfter`, keine Achievements und
+`worldGrant: null` – es wurde ja nichts erneut ausgezahlt. Wird derselbe Key für eine andere
+Quest/Aktivität benutzt, antwortet der Server mit `409 CONFLICT`. Gleichzeitige Anfragen werden
+serialisiert; von sechs parallelen Abschlüssen derselben Quest gelingt genau einer (getestet,
+auch mit PostgreSQL).
+
 ## System
 
 | Methode | Pfad | Antwort |
@@ -68,11 +79,11 @@ Idempotency-Key – entweder als Header `Idempotency-Key: <uuid>` oder als Body-
 | POST | `/quests/generate` | `{ count?: 1..5 }` | `{ quests: QuestView[] }` – Nexus erzeugt dynamische Quests (Herkunft `generated`, laufen ab) |
 | GET | `/quests/completions` | – | `{ completions: QuestCompletion[] }` (neueste zuerst) |
 | GET | `/activities` | `?limit=&day=YYYY-MM-DD` | `{ activities: ActivityEntry[] }` |
-| POST | `/activities` | `{ type, minutes? \| count?, note?, idempotencyKey? }` | `{ activity, outcome, replayed }` – Belohnung über konfigurierbare Regel |
+| POST | `/activities` | `{ type, minutes? \| count?, note?, idempotencyKey? }` | `{ activity, outcome, replayed }` (201, Replay 200) – Belohnung über konfigurierbare Regel. Die Regel bestimmt die Einheit: `minutes` für alle Aktivitäten außer `personalTask` (`count`); fehlt der passende Wert → 400 |
 | GET | `/rewards/rules` | – | `{ rules: RewardRule[] }` |
 | PUT | `/rewards/rules/:activityType` | Teilmenge von `RewardRule` | `RewardRule` |
 | POST | `/rewards/rules/reset` | – | `{ rules }` – Standardregeln wiederherstellen |
-| GET | `/achievements` | – | `{ achievements: AchievementView[] }` (`unlockedAt = null` = gesperrt) |
+| GET | `/achievements` | – | `{ achievements: AchievementView[] }` (`unlockedAt = null` = gesperrt; `hidden: true` + gesperrt → im UI verbergen/„???“ anzeigen) |
 
 ### `QuestView`-Felder für die UI
 
@@ -80,6 +91,8 @@ Idempotency-Key – entweder als Header `Idempotency-Key: <uuid>` oder als Body-
 - `completedThisPeriod`: Häkchen anzeigen.
 - `available`: Button aktiv/inaktiv.
 - Perioden werden in der Zeitzone des Spielers berechnet (`player.settings.timezone`).
+- `status: "expired"` wird beim Lesen berechnet (generierte Quests nach `expiresAt`).
+  Einmal-Quests wechseln nach dem Abschluss auf `status: "completed"`.
 
 ### `RewardOutcome`
 
@@ -100,7 +113,10 @@ die Insel gehen) und der aktualisierte `player`. Ideal für Belohnungs-Animation
 | Sozial | 30 min | +50 XP, +5 Æ, Communication +15, **+10 Nahrung** |
 | Meditation | 15 min | +30 XP, +3 Æ, Focus +10 |
 
-Belohnung = `floor(menge / unitSize × reward)` (anteilig). `dailyUnitCap` begrenzt optional.
+Belohnung = `floor(menge / unitSize × reward)` (anteilig). `dailyUnitCap` begrenzt optional die
+belohnten Einheiten pro Tag und Aktivität (Default `null` = unbegrenzt; z. B.
+`PUT /rewards/rules/reading { "dailyUnitCap": 120 }`). Über der Grenze wird die Aktivität
+gespeichert, aber mit 0 belohnt.
 
 ## GENESIS / ORIGIN – Welt
 
@@ -157,6 +173,32 @@ Minuten. `time.daylight` (0..1) eignet sich direkt für die Beleuchtung.
 | PUT | `/nexus/permissions/:scope` | `{ level: allow\|ask\|deny }` | `PermissionGrant` |
 | GET | `/nexus/providers` | – | `{ active, providers: AiProviderStatus[] }` |
 
+### Nexus-Antworten und Aktionen
+
+`reply.intent` ist einer von: `greeting`, `thanks`, `help`, `status`, `quests`, `suggest_quest`,
+`daily_summary`, `world_status`, `weather`, `npc_info`, `npcs_list`, `research`, `buildings`,
+`pause`, `motivation`, `remember`, `recall`, `forget`, `unknown`. `reply.provider` ist `rules`,
+außer ein LLM hat geantwortet (`ollama`/`openai`).
+
+`reply.actions[]` – Buttons, die das Frontend anzeigen kann:
+
+| `type` | `payload` | Bedeutung / Frontend-Aktion |
+|---|---|---|
+| `navigate` | `{ route }` | Zu einer Ansicht wechseln. Verwendete Routen: `/profile`, `/quests`, `/world`, `/world/research`, `/world/npcs/<id>`, `/nexus/memories` (Codex ordnet sie eigenen Routen zu) |
+| `questSuggested` | `{ index }` | Verweist auf `suggestions[index]` derselben Antwort. Annehmen: `POST /quests` mit den Draft-Feldern (`title`, `description`, `category`, `recurrence`, `difficulty`, `reward`, `expiresAt`) |
+| `permissionRequired` | `{ scope }` | Nexus braucht eine Erlaubnis. Erteilen: `PUT /nexus/permissions/<scope> { "level": "allow" }` |
+| `memoryStored` | `{ memoryId, content, kind }` | Nexus hat sich etwas gemerkt |
+| `memoryDeleted` | `{ memoryId, content }` | Nexus hat eine Erinnerung gelöscht |
+
+Berechtigungen: Nexus liest Profil/Welt nur mit `player.read`/`world.read`, speichert
+Erinnerungen nur mit `memory.write`, `POST /quests/generate` braucht `quests.write`. Bei `deny`
+bzw. `ask` antworten REST-Endpunkte mit `403 PERMISSION_DENIED` und `details: { scope, level }`;
+im Chat erklärt Nexus es und liefert bei `ask` einen `permissionRequired`-Button.
+Ein LLM wird nur für offene Gespräche (`unknown`, `greeting`, `motivation`) genutzt – und nur,
+wenn `AI_PROVIDER` ≠ `rules` und `ai.local` (Ollama) bzw. `ai.remote` (Cloud, Default `deny`)
+erlaubt ist. Fakten (Status, Quests, Welt) kommen immer aus den Regeln. `GET /nexus/providers`
+prüft einen Anbieter nur, wenn seine Berechtigung `allow` ist (sonst `available: null`).
+
 Chat-Beispiele, die der regelbasierte Nexus versteht: „Hallo“, „Wie ist mein Status?“,
 „Welche Quests habe ich?“, „Schlag mir eine Quest vor“, „Wie war mein Tag?“, „Wie geht es der
 Insel?“, „Wie ist das Wetter?“, „Wie geht es Mara?“, „Merke dir, dass ich morgens am besten
@@ -180,10 +222,10 @@ Nach dem Verbinden sendet der Server: `hello` → `world.snapshot` → `simulati
 | `research.completed` | world | `{ techId }` | Technologie erforscht |
 | `simulation.state` | world | `SimulationState` | Speed/Pause/Save geändert |
 | `player.updated` | player | `PlayerView` | jede Spieleränderung |
-| `quest.updated` | player | `{ change, quest }` | Quest erstellt/geändert/archiviert/abgelaufen |
+| `quest.updated` | player | `{ change, quest }` | Quest erstellt/geändert/archiviert (`expired` ist reserviert und wird derzeit nicht gesendet) |
 | `quest.completed` | player | `{ quest, completion, outcome }` | Quest abgeschlossen |
 | `achievement.unlocked` | player | `{ achievement }` | Erfolg freigeschaltet |
-| `nexus.message` | nexus | `NexusMessage` | proaktive Nexus-Nachricht |
+| `nexus.message` | nexus | `NexusMessage` | jede neue Chat-Nachricht (Frage + Antwort, auch für andere offene Tabs) |
 | `notification` | – | `{ level, title, message }` | Toasts |
 | `error` | – | `{ code, message }` | ungültige Client-Nachricht |
 | `pong` | – | `{ nonce }` | Antwort auf `ping` |
@@ -199,3 +241,11 @@ Client → Server (`ClientMessageSchema`):
 
 Standard nach Verbindung: alle Kanäle abonniert. `subscribe` ersetzt die Menge (z. B. ohne
 `world.tick`, wenn die Weltansicht nicht sichtbar ist).
+
+## Fixtures (generierte Beispieldaten)
+
+`pnpm mocks:generate` startet das echte Backend im Speicher (feste Uhr, Seed `universe-001`),
+spielt ein kurzes Szenario durch und schreibt **gegen die Schemas validierte** Antworten nach
+`packages/shared/fixtures/api/<routeName>.json` sowie je ein Beispiel pro WebSocket-Event nach
+`packages/shared/fixtures/ws-events.json`. Import: `@universe/shared/fixtures/api/getWorld.json`.
+Für schnelle UI-Arbeit ohne laufendes Backend; kein Ersatz für die echte API.
