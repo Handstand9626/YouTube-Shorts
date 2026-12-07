@@ -1,0 +1,19 @@
+{
+  "title": "Your Stomach Rebuilds Its Own Lining Every Few Days 🧪 #shorts",
+  "description": "Your stomach is full of hydrochloric acid, with stomach juice often around pH 2, about as acidic as lemon juice. A layer of mucus protects it: right next to the cells it is nearly neutral (about pH 7), while the side facing the acid is around pH 2. The surface cells still get worn down, so the body replaces them fast: studies of the stomach lining show its surface mucous cells turn over in about 3 days, pushed up from stem cells deeper in tiny gastric pits.\n\nSources: Encyclopaedia Britannica (Gastric mucosa), NIH / PubMed Central reviews on gastric stem cells, American Journal of Physiology (2010), University of Alaska Fairbanks Alaska Science Forum, JoVE Science Education\n\n#shorts #facts #crazyfacts #humanbody #science #stomach #didyouknow",
+  "tags": ["facts", "crazy facts", "human body", "body facts", "stomach", "stomach acid", "digestion", "biology", "science", "did you know", "shorts"],
+  "comment": "What's the most acidic food YOU can eat without flinching? 🍋😬👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "Your stomach rebuilds its own lining every few days. Here's why it has to.", "anim": "title", "headline": "YOUR STOMACH\nREBUILDS\nITSELF", "emoji": ["🧪", "🔄"]},
+    {"text": "Your stomach is full of hydrochloric acid, made by special cells in its own walls.", "anim": "pop", "emoji": ["🧪", "🍔", "🔥"]},
+    {"text": "Stomach juice is often around pH two. That's about as acidic as lemon juice.", "anim": "stat", "to": 2, "prefix": "pH ", "label": "LIKE LEMON JUICE", "emoji": ["🍋", "🧪"]},
+    {"text": "So why doesn't it digest itself? A slimy mucus shield. Next to your cells it's almost neutral. On the acid side, it's pH two.", "anim": "versus", "sides": [{"emoji": "🧪", "label": "ACID SIDE", "value": "pH 2"}, {"emoji": "🛡️", "label": "CELL SIDE", "value": "pH 7"}]},
+    {"text": "Even so, the cells on the surface take a beating, and they get worn away.", "anim": "shake", "emoji": ["🧪", "🛡️"]},
+    {"text": "So your body swaps them out fast. Each surface cell lasts only about three days.", "anim": "stat", "to": 3, "label": "DAYS PER CELL", "emoji": ["⏳", "🔄"]},
+    {"text": "New cells are born deeper down, in tiny pits, and move up to the surface, like a conveyor belt.", "anim": "run", "emoji": ["🧬"], "trail": "✨"},
+    {"text": "So next time you eat, thank the slime that keeps your stomach from eating itself.", "anim": "zoom", "emoji": ["🛡️", "✨"], "orbit": "🍕"},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}

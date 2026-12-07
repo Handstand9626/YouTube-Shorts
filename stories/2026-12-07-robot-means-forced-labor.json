@@ -1,0 +1,19 @@
+{
+  "title": "The Word \"Robot\" Comes From Forced Labor 🤖 #shorts",
+  "description": "The word \"robot\" first appeared in R.U.R. (Rossum's Universal Robots), a play by Czech writer Karel Čapek, published in 1920 and first staged in 1921. Čapek first wanted to call his artificial workers \"labori\", from Latin, but his brother Josef, a painter, suggested \"roboti\", from the Czech \"robota\": the forced labor serfs had to do for their lords. The twist: Čapek's robots were not metal machines but artificial people made of organic matter.\n\nSources: Czech Ministry of Foreign Affairs, Science Friday, NPR, Guinness World Records, Blackbird (Virginia Commonwealth University), Wikipedia (R.U.R.)\n\n#shorts #facts #crazyfacts #history #words #robots #didyouknow",
+  "tags": ["facts", "crazy facts", "history", "word origins", "etymology", "robot", "robots", "karel capek", "rur", "science fiction", "did you know", "shorts"],
+  "comment": "Which everyday word should we explain next? 🤖📖👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "The word robot comes from an old Czech word for forced labor.", "anim": "title", "headline": "\"ROBOT\"\nMEANS FORCED\nLABOR?!", "emoji": ["🤖", "⛓️"]},
+    {"text": "It first showed up in a Czech play called R.U.R., published in nineteen twenty, and first staged in nineteen twenty-one.", "anim": "timeline", "points": [{"year": "1920", "label": "PUBLISHED", "emoji": "📖"}, {"year": "1921", "label": "ON STAGE", "emoji": "🎭"}]},
+    {"text": "R.U.R. stands for Rossum's Universal Robots, a factory that builds artificial workers.", "anim": "pop", "emoji": ["🏭", "🤖", "⚙️"]},
+    {"text": "But the writer, Karel Čapek, almost called them something else. His first idea was labori, from the Latin word for labor.", "anim": "versus", "sides": [{"emoji": "📜", "label": "LABORI", "value": "ALMOST"}, {"emoji": "🤖", "label": "ROBOTI", "value": "WINNER"}]},
+    {"text": "It was his brother Josef, a painter, who suggested roboti instead.", "anim": "zoom", "emoji": ["🎨", "💡"], "orbit": "⭐"},
+    {"text": "In Czech, robota meant the forced work that peasants had to do on their lords' land.", "anim": "rain", "emoji": ["🌾", "⛓️"], "drop": "💦"},
+    {"text": "And here's the twist. The first robots weren't metal at all. They were artificial people, made of organic matter.", "anim": "shake", "emoji": ["🧑", "🤖"]},
+    {"text": "In the play, they rise up against their makers. A story we're still telling, over a hundred years later.", "anim": "run", "emoji": ["🤖"], "trail": "💨"},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}
