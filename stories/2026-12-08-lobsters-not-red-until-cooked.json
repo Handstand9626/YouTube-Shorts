@@ -1,0 +1,19 @@
+{
+  "title": "Lobsters Aren't Red Until You Cook Them 🦞 #shorts",
+  "description": "Most live lobsters are a dark greenish brown or bluish green. The red pigment, astaxanthin, comes from their food and is in the shell all along, but a shell protein called crustacyanin grabs it and shifts its colour toward blue. Heat unfolds that protein, the pigment breaks free and shows its true red. Experts at the University of Maine's Lobster Institute estimate that only about 1 in 2 million lobsters is bright blue, and even blue lobsters turn red when cooked.\n\nSources: Smithsonian Ocean, Live Science, University of Manchester, Popular Science (New England Aquarium), University of Maine Lobster Institute, Indiana Public Media (A Moment of Science), Mental Floss\n\n#shorts #facts #crazyfacts #animals #food #lobster #science #didyouknow",
+  "tags": ["facts", "crazy facts", "animals", "lobster", "blue lobster", "food science", "chemistry", "ocean", "science", "did you know", "shorts"],
+  "comment": "Have you ever seen a blue lobster in real life? 🦞💙👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "Lobsters aren't actually red. Not until you cook them.", "anim": "title", "headline": "LOBSTERS\nAREN'T RED?!", "emoji": ["🦞", "😲"]},
+    {"text": "Alive, most lobsters are a dark greenish brown, with hints of blue. Great camouflage on the sea floor.", "anim": "pop", "emoji": ["🦞", "🌊", "🪨"]},
+    {"text": "But the red is there all along. It's a pigment called astaxanthin, and lobsters get it from their food.", "anim": "zoom", "emoji": ["🦐", "🔴"], "orbit": "✨"},
+    {"text": "In the shell, a protein called crustacyanin grabs that pigment, and shifts its color toward blue.", "anim": "versus", "sides": [{"emoji": "🔴", "label": "PIGMENT", "value": "RED"}, {"emoji": "🦞", "label": "IN THE SHELL", "value": "BLUE-GREEN"}]},
+    {"text": "Now drop the lobster in hot water. The heat unfolds the protein, and the pigment breaks free.", "anim": "shake", "emoji": ["🔥", "🦞"]},
+    {"text": "And it finally shows its true color. Bright red.", "anim": "rain", "emoji": ["🦞", "🍽️"], "drop": "💧"},
+    {"text": "Some lobsters make extra of that protein. Experts estimate only about one in two million is bright blue.", "anim": "stat", "to": 2000000, "prefix": "1 IN ", "label": "LOBSTERS IS BLUE", "emoji": ["💙", "🦞"]},
+    {"text": "And here's the twist. Cook a blue lobster, and it turns red too. Same pigment, same trick.", "anim": "run", "emoji": ["🦞"], "trail": "🔥"},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}

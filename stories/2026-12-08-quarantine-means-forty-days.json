@@ -1,0 +1,19 @@
+{
+  "title": "\"Quarantine\" Literally Means 40 Days ⏳ #shorts",
+  "description": "The word \"quarantine\" comes from the Italian \"quaranta giorni\", forty days. During plague outbreaks, the port of Ragusa (today's Dubrovnik) ordered a 30-day isolation for arrivals from plague areas in 1377. Venice and other ports later stretched it to 40 days, and from 1468 Venice held ships, crews and goods on the island of Lazzaretto Nuovo before they could enter the city. Why forty? Nobody knows for sure – it may be because forty was a deeply symbolic number in medieval Christianity.\n\nSources: CDC Emerging Infectious Diseases (Tognotti 2013), Ohio State University Origins, Science Friday, Snopes, SAPIENS, Wikipedia (Lazzaretto Nuovo / Lazzaretto Vecchio), Global Campus of Human Rights\n\n#shorts #facts #crazyfacts #history #words #venice #didyouknow",
+  "tags": ["facts", "crazy facts", "history", "word origins", "etymology", "quarantine", "venice", "dubrovnik", "black death", "plague", "did you know", "shorts"],
+  "comment": "Which everyday word should we decode next? 📖👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "The word quarantine literally means forty days.", "anim": "title", "headline": "QUARANTINE\nMEANS\n40 DAYS?!", "emoji": ["🚢", "⏳"]},
+    {"text": "In the thirteen hundreds, waves of plague swept across Europe, and it often arrived on trading ships.", "anim": "pop", "emoji": ["🚢", "🦠", "⚓"]},
+    {"text": "In thirteen seventy-seven, the port of Ragusa, today's Dubrovnik, made arrivals from plague areas wait thirty days before coming in.", "anim": "timeline", "points": [{"year": "1377", "label": "RAGUSA", "emoji": "⚓"}, {"year": "LATER", "label": "VENICE", "emoji": "🚢"}]},
+    {"text": "Later, Venice and other ports stretched that wait to forty days.", "anim": "versus", "sides": [{"emoji": "⚓", "label": "RAGUSA", "value": "30 DAYS"}, {"emoji": "🚢", "label": "VENICE", "value": "40 DAYS"}]},
+    {"text": "Forty days of waiting. That's almost six weeks stuck off the coast.", "anim": "stat", "to": 40, "suffix": " DAYS", "label": "WAITING", "emoji": ["⏳", "🚢"]},
+    {"text": "In Italian, forty days is quaranta giorni. And that became our word, quarantine.", "anim": "zoom", "emoji": ["📜", "💡"], "orbit": "⭐"},
+    {"text": "From fourteen sixty-eight, Venice even used a whole island to hold ships, crews and goods before they could enter the city.", "anim": "run", "emoji": ["🚢"], "trail": "🌊"},
+    {"text": "And here's the twist. Nobody knows for sure why it was forty. It may be because forty was a holy number in medieval Christianity.", "anim": "shake", "emoji": ["❓", "⏳"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}
