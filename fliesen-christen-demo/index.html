@@ -6,6 +6,25 @@
 <title>Fliesen Christen – Fliesenleger in Gelsenkirchen (Entwurf)</title>
 <meta name="description" content="Fliesen Christen – Fliesenlegearbeiten in Gelsenkirchen. Bad, Küche, Boden, Terrasse. Horster Str. 144, 45897 Gelsenkirchen.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f2a30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 27'%3E%3Crect width='12' height='12' fill='%231f2a30'/%3E%3Crect x='15' width='12' height='12' fill='%23b5562f'/%3E%3Crect y='15' width='12' height='12' fill='%231f2a30'/%3E%3Crect x='15' y='15' width='12' height='12' fill='%231f2a30'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "name": "Fliesen Christen",
+  "description": "Fliesenlegearbeiten in Gelsenkirchen",
+  "telephone": "+49 209 592230",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Horster Str. 144",
+    "postalCode": "45897",
+    "addressLocality": "Gelsenkirchen",
+    "addressCountry": "DE"
+  },
+  "areaServed": ["Gelsenkirchen", "Gladbeck", "Bottrop", "Herten", "Marl"]
+}
+</script>
 <style>
   :root {
     --ink: #1f2a30;
@@ -153,6 +172,92 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   footer a { color: #c9d2d6; margin-left: 18px; }
 
+  /* Details */
+  header.scrolled { box-shadow: 0 4px 18px rgba(31,42,48,.08); }
+  .card { transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(31,42,48,.08); border-color: #c9bfb2; }
+  .tiles span { transition: transform .4s, background .4s; }
+  .tiles span:hover { transform: scale(.88); }
+  @keyframes pop { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+  .tiles span.a { animation: pop 4s ease-in-out infinite; }
+  .tiles span.a:nth-child(16) { animation-delay: 1.3s; }
+  .tiles span.a:nth-child(24) { animation-delay: 2.6s; }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .tiles span.a { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Vorteile-Leiste */
+  .usp { background: var(--accent); color: var(--white); }
+  .usp .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 22px; padding-bottom: 22px; }
+  .usp div { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+  .usp svg { width: 22px; height: 22px; flex: none; }
+
+  /* Vorher/Nachher-Regler */
+  .ba { position: relative; aspect-ratio: 4/3; overflow: hidden; user-select: none; }
+  .ba .side { position: absolute; inset: 0; display: grid; place-items: center; }
+  .ba .before {
+    background-color: #b9b29a;
+    background-image:
+      linear-gradient(#a59d84 2px, transparent 2px),
+      linear-gradient(90deg, #a59d84 2px, transparent 2px),
+      radial-gradient(circle at 30% 40%, rgba(90,80,60,.35) 0 6%, transparent 7%),
+      radial-gradient(circle at 70% 65%, rgba(90,80,60,.3) 0 5%, transparent 6%);
+    background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+  }
+  .ba .after {
+    background-color: #e9ecec;
+    background-image:
+      linear-gradient(#fff 2px, transparent 2px),
+      linear-gradient(90deg, #fff 2px, transparent 2px);
+    background-size: 48px 96px;
+    clip-path: inset(0 0 0 50%);
+  }
+  .ba .tag { position: absolute; top: 12px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    background: rgba(31,42,48,.85); color: #fff; padding: 4px 8px; border-radius: 3px; }
+  .ba .before .tag { left: 12px; }
+  .ba .after .tag { right: 12px; }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+  .ba .handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--ink); display: grid; place-items: center;
+    font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+  .ba input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+  .ba .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 12px; background: rgba(255,255,255,.9); padding: 3px 8px; border-radius: 3px; color: var(--ink-soft); pointer-events: none; }
+
+  /* FAQ */
+  .faq { max-width: 800px; display: grid; gap: 12px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px; }
+  .faq summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { color: var(--ink-soft); padding-bottom: 18px; }
+
+  /* Formular-Bestätigung */
+  .form-ok { display: none; text-align: center; padding: 30px 10px; }
+  .form-ok svg { width: 52px; height: 52px; color: #2f8a5b; }
+  .form-ok h3 { margin: 10px 0 6px; }
+  .form-ok p { color: var(--ink-soft); }
+  form.sent > *:not(.form-ok) { display: none; }
+  form.sent .form-ok { display: block; }
+
+  /* Nach oben */
+  .to-top { position: fixed; right: 20px; bottom: 20px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+    background: var(--ink); color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 15;
+    display: grid; place-items: center; }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+  .to-top svg { width: 20px; height: 20px; }
+
+  @media (max-width: 900px) {
+    .usp .wrap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .to-top { bottom: 76px; }
+  }
+
   /* Handy-Anrufleiste */
   .call-bar { display: none; }
 
@@ -232,6 +337,15 @@
     </div>
   </section>
 
+  <div class="usp">
+    <div class="wrap">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kostenlose Besichtigung</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Klares Angebot vorab</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Termintreue Ausführung</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Saubere Baustelle</div>
+    </div>
+  </div>
+
   <section id="leistungen">
     <div class="wrap">
       <div class="section-head">
@@ -297,7 +411,16 @@
         <p>Vorher und nachher – so sieht unsere Arbeit aus.</p>
       </div>
       <div class="refs">
-        <div class="ref"><div class="ph"><span>Foto folgt:<br>Bad vorher / nachher</span></div><div class="cap"><b>Badsanierung</b><small>Projektbeschreibung folgt</small></div></div>
+        <div class="ref">
+          <div class="ba">
+            <div class="side before"><span class="tag">Vorher</span></div>
+            <div class="side after"><span class="tag">Nachher</span></div>
+            <div class="handle"></div>
+            <span class="hint">Regler ziehen – Foto folgt</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich verschieben">
+          </div>
+          <div class="cap"><b>Badsanierung</b><small>Vorher-Nachher-Vergleich mit echten Fotos</small></div>
+        </div>
         <div class="ref"><div class="ph"><span>Foto folgt:<br>Küchenspiegel</span></div><div class="cap"><b>Küche</b><small>Projektbeschreibung folgt</small></div></div>
         <div class="ref"><div class="ph"><span>Foto folgt:<br>Terrasse</span></div><div class="cap"><b>Terrasse</b><small>Projektbeschreibung folgt</small></div></div>
       </div>
@@ -326,6 +449,37 @@
     </div>
   </section>
 
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow dark">Häufige Fragen</div>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Was kostet ein neues Bad?</summary>
+          <p>Das hängt von Größe, Fliesenauswahl und Zustand des Untergrunds ab. Nach der Besichtigung bekommen Sie ein klares Angebot, an dem Sie sich orientieren können.</p>
+        </details>
+        <details>
+          <summary>Wie lange dauert eine Badsanierung?</summary>
+          <p>Bei einem normalen Bad meist ein bis zwei Wochen, je nach Umfang. Den genauen Zeitplan besprechen wir vorab mit Ihnen.</p>
+        </details>
+        <details>
+          <summary>Entfernen Sie auch die alten Fliesen?</summary>
+          <p>Ja, auf Wunsch übernehmen wir den Rückbau der alten Fliesen. Das klären wir bei der Besichtigung.</p>
+        </details>
+        <details>
+          <summary>Kann ich die Fliesen selbst aussuchen?</summary>
+          <p>Natürlich. Sie können eigene Fliesen mitbringen oder sich von uns beraten lassen, was zu Ihrem Raum passt.</p>
+        </details>
+        <details>
+          <summary>Machen Sie auch kleine Aufträge?</summary>
+          <p>Ja. Einzelne Fliesen tauschen, Fugen ausbessern oder Silikon erneuern – sprechen Sie uns einfach an.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section id="kontakt" class="contact-sec">
     <div class="wrap">
       <div class="section-head">
@@ -339,7 +493,12 @@
           <li><small>Adresse</small><span>Horster Str. 144<br>45897 Gelsenkirchen</span></li>
           <li><small>Erreichbar</small><span>Mo–Fr, Zeiten folgen</span></li>
         </ul>
-        <form onsubmit="event.preventDefault(); alert('Entwurf: Das Formular ist in dieser Vorschau noch nicht angeschlossen.');">
+        <form id="anfrage">
+          <div class="form-ok" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg>
+            <h3>Danke für Ihre Anfrage!</h3>
+            <p>Wir melden uns schnellstmöglich bei Ihnen.<br><small>(Vorschau – im Entwurf wird nichts verschickt.)</small></p>
+          </div>
           <div class="row">
             <label>Name<input type="text" name="name" autocomplete="name" required></label>
             <label>Telefon<input type="tel" name="tel" autocomplete="tel" required></label>
@@ -375,6 +534,51 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
   0209 59 22 30 anrufen
 </a>
+
+<button class="to-top" type="button" aria-label="Nach oben">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+</button>
+
+<script>
+  // Header-Schatten und Nach-oben-Button
+  const header = document.querySelector('header');
+  const toTop = document.querySelector('.to-top');
+  const onScroll = () => {
+    header.classList.toggle('scrolled', scrollY > 10);
+    toTop.classList.toggle('show', scrollY > 700);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0 }));
+
+  // Abschnitte beim Scrollen einblenden
+  const items = document.querySelectorAll('.section-head, .card, .steps li, .ref, .faq details, .area > *, .contact > *');
+  items.forEach(el => el.classList.add('reveal'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  items.forEach(el => io.observe(el));
+
+  // Vorher/Nachher-Regler
+  document.querySelectorAll('.ba').forEach(ba => {
+    const range = ba.querySelector('input');
+    const after = ba.querySelector('.after');
+    const handle = ba.querySelector('.handle');
+    const hint = ba.querySelector('.hint');
+    range.addEventListener('input', () => {
+      after.style.clipPath = `inset(0 0 0 ${range.value}%)`;
+      handle.style.left = range.value + '%';
+      if (hint) hint.style.display = 'none';
+    });
+  });
+
+  // Formular: Bestätigung statt Versand (Entwurf)
+  const form = document.getElementById('anfrage');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.classList.add('sent');
+  });
+</script>
 
 </body>
 </html>
