@@ -1,0 +1,18 @@
+{
+  "title": "\"Muscle\" Literally Means Little Mouse 🐭 #shorts",
+  "description": "The English word \"muscle\" (late 1300s) comes from Latin \"musculus\", a diminutive of \"mus\", mouse – so it literally means \"little mouse\". The usual explanation: a flexing muscle, like the biceps, looked to the Romans like a little mouse moving under the skin. The Greeks made the same link: \"mys\" meant both mouse and muscle, which is where the medical prefix \"myo-\" comes from. And the shellfish \"mussel\" comes from the very same Latin word – muscle and mussel are word twins.\n\nSources: Merriam-Webster, Etymonline (Online Etymology Dictionary), Dictionary.com, Wiktionary, The Saturday Evening Post (\"In a Word\"), University of Texas Indo-European Lexicon\n\n#shorts #facts #crazyfacts #words #history #latin #didyouknow",
+  "tags": ["facts", "crazy facts", "word origins", "etymology", "muscle", "latin", "mouse", "mussel", "history", "did you know", "shorts"],
+  "comment": "Which everyday word should we decode next? 💪🐭👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "The word muscle literally means little mouse.", "anim": "title", "headline": "MUSCLE =\nLITTLE\nMOUSE?!", "emoji": ["💪", "🐭"]},
+    {"text": "It comes from Latin. The Romans' word for mouse was mus.", "anim": "pop", "emoji": ["🐭", "📜"]},
+    {"text": "Add a tiny ending, and mus became musculus. Little mouse.", "anim": "versus", "sides": [{"emoji": "🐭", "label": "MUS", "value": "MOUSE"}, {"emoji": "🐁", "label": "MUSCULUS", "value": "LITTLE MOUSE"}]},
+    {"text": "Why a mouse? Flex your biceps and watch it move. To the Romans, it looked like a little mouse running under the skin.", "anim": "run", "emoji": ["🐭"], "trail": "💨"},
+    {"text": "The word reached English more than six hundred years ago, in the late thirteen hundreds.", "anim": "timeline", "points": [{"year": "ROME", "label": "MUSCULUS", "emoji": "📜"}, {"year": "1300s", "label": "MUSCLE", "emoji": "💪"}]},
+    {"text": "The ancient Greeks had the same idea. Their word mys meant both mouse and muscle. That's why doctors still say myo, as in myocardium, the heart muscle.", "anim": "zoom", "emoji": ["❤️", "🐭"], "orbit": "⭐"},
+    {"text": "And the twist? The shellfish called a mussel comes from the very same Latin word. Muscle and mussel are word twins.", "anim": "shake", "emoji": ["🦪", "💪"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}

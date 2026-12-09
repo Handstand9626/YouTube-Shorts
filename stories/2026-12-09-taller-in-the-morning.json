@@ -1,0 +1,19 @@
+{
+  "title": "You're Taller in the Morning Than at Night 📏 #shorts",
+  "description": "Between your vertebrae sit soft, water-rich discs. Standing and sitting squeeze some fluid out of them during the day, so most adults are around 1 cm shorter by bedtime (studies measured an average of about 0.9 cm in young adults and about 1.5 cm in a study of women), with most of the loss in the first few hours after getting up. Lying down at night lets the discs soak fluid back up. In microgravity the effect is bigger: NASA scientists say astronauts can grow up to 3% taller in space – up to about 5 cm (2 inches) for a 6-foot person – until they return to Earth.\n\nSources: Indiana Public Media (A Moment of Science), NZ Herald, Tyrrell, Reilly & Troup (Spine shrinkage study, 1985/1987), International Journal of Morphology (Colombian study), Space.com, Scientific American, Smithsonian Magazine, ESA\n\n#shorts #facts #crazyfacts #humanbody #science #space #didyouknow",
+  "tags": ["facts", "crazy facts", "human body", "body facts", "height", "spine", "science", "astronauts", "space", "did you know", "shorts"],
+  "comment": "Be honest: did you just stand up straighter? 📏😅👇",
+  "banner": "CRAZY FACTS",
+  "scenes": [
+    {"text": "Right now, you are shorter than you were this morning.", "anim": "title", "headline": "YOU SHRINK\nEVERY\nDAY", "emoji": ["📏", "😮"]},
+    {"text": "Between the bones of your spine sit soft, squishy discs, full of water.", "anim": "pop", "emoji": ["🦴", "💧"]},
+    {"text": "All day, standing and sitting squeeze those discs, and a little of that water gets pushed out.", "anim": "rain", "emoji": ["🧍", "🪑"], "drop": "💧"},
+    {"text": "By bedtime, most adults are around one centimeter shorter. Some studies measured even more.", "anim": "stat", "to": 1, "suffix": " CM", "label": "SHORTER BY NIGHT", "emoji": ["📏", "🌙"]},
+    {"text": "And it happens fast. Most of the loss comes in the first few hours after you get up.", "anim": "timeline", "points": [{"year": "WAKE UP", "label": "TALLEST", "emoji": "☀️"}, {"year": "+3 HOURS", "label": "MOST LOST", "emoji": "⏰"}, {"year": "BEDTIME", "label": "SHORTEST", "emoji": "🌙"}]},
+    {"text": "Then at night you lie down, the discs soak the water back up, and you grow back.", "anim": "versus", "sides": [{"emoji": "🧍", "label": "DAY", "value": "SQUEEZED"}, {"emoji": "🛌", "label": "NIGHT", "value": "REFILLED"}]},
+    {"text": "And here's the twist. In space, with no gravity pressing down, astronauts can grow up to three percent taller.", "anim": "zoom", "emoji": ["🚀", "📏"], "orbit": "⭐"},
+    {"text": "For a six foot person, that's up to five centimeters, about two inches. It goes away after they come home.", "anim": "stat", "to": 5, "suffix": " CM", "label": "TALLER IN SPACE", "emoji": ["🚀", "🌍"]},
+    {"text": "Subscribe for a new crazy fact every day!", "anim": "subscribe"}
+  ],
+  "cover_ms": 2000
+}
